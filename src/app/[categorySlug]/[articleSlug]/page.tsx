@@ -188,12 +188,18 @@ function generateJsonLd(article: any) {
     image: images,
     datePublished: article.published_at,
     dateModified: article.content_updated_at || article.published_at,
-    author: {
-      "@type": "Person",
-      name: bylineFor(article.author_name).name,
-      jobTitle: bylineFor(article.author_name).role,
-      url: `https://www.statsgh.com/authors/${bylineFor(article.author_name).slug}`,
-    },
+    author: bylineFor(article.author_name).org
+      ? {
+          "@type": "Organization",
+          name: bylineFor(article.author_name).name,
+          url: `https://www.statsgh.com/authors/${bylineFor(article.author_name).slug}`,
+        }
+      : {
+          "@type": "Person",
+          name: bylineFor(article.author_name).name,
+          jobTitle: bylineFor(article.author_name).role,
+          url: `https://www.statsgh.com/authors/${bylineFor(article.author_name).slug}`,
+        },
     ...(isResearch(article) && bylineFor(article.author_name).slug !== RESEARCH_BYLINE.slug ? { editor: { "@type": "Person", name: "Zebrilla Najib", jobTitle: "Research Editor", url: "https://www.statsgh.com/authors/zebrilla-najib" } } : {}),
     publisher: {
       "@type": "NewsMediaOrganization",

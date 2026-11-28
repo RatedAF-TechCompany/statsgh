@@ -10,7 +10,7 @@ export function HowThisWasMade({ authorName, isResearch }: { authorName?: string
   const who =
     b.slug === RESEARCH_BYLINE.slug
       ? "Written for StatsGH's research section and edited by Zebrilla Najib, Research Editor."
-      : b.slug === DEFAULT_BYLINE.slug
+      : b.slug === DEFAULT_BYLINE.slug || b.org
       ? "Compiled from official releases and news reports, with every source linked in the text."
       : `Reported by ${b.name} from the primary sources linked in the text.${isResearch ? " Edited by Zebrilla Najib, Research Editor." : ""}`;
   return (
