@@ -265,7 +265,15 @@ async function origin(request: Request, url: URL, env: unknown, ctx: unknown): P
 // Workers free-plan limit (1102/503) under crawler load, so anonymous GETs are served from
 // the colo cache and refreshed in the background once older than 5 minutes.
 const FRESH_SECONDS = 300;
-const MAX_STALE_SECONDS = 86400;
+// Keep stale copies for a week (was 1 day) so a slow or failing origin can still be covered by the last good page.
+const MAX_STALE_SECONDS = 7 * 86400;
+// 28 Nov 2026 (database overload): published stories rarely change, and publishing purges the home, section and
+// story copies, so articles stay fresh for an hour and data pages for 15 minutes. Home/sections stay at 5 minutes.
+const ARTICLE_FRESH_SECONDS = 3600;
+const DATA_FRESH_SECONDS = 900;
+const DATA_PREFIXES = ["/markets/", "/indicators", "/data/", "/data-vault", "/dashboards", "/trackers", "/reports", "/companies",
+  "/calendar", "/explorer", "/rankings", "/regions", "/budget", "/elections", "/week-in-numbers", "/tools", "/glossary", "/sources"];
+const HUB_PATHS = new Set(["/", "/news", "/top-stories", "/live", "/search"]);
 // Generated OG/social images (satori + resvg, the most CPU-hungry route) never change for a
 // given slug once published, so keep them fresh for a week instead of re-rendering every 5 min.
 const OG_FRESH_SECONDS = 7 * 86400;
@@ -277,9 +285,15 @@ function freshSeconds(url: URL, status: number): number {
   if (status === 404) return NOT_FOUND_FRESH_SECONDS;
   if (url.pathname.startsWith("/og/")) return OG_FRESH_SECONDS;
   if (url.pathname === "/live" || url.pathname.startsWith("/live/")) return 60;
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (HUB_PATHS.has(path)) return FRESH_SECONDS;
+  if (DATA_PREFIXES.some((p) => path === p.replace(/\/$/, "") || path.startsWith(p.endsWith("/") ? p : p + "/"))) return DATA_FRESH_SECONDS;
+  if (path.split("/").filter(Boolean).length >= 2 && !path.startsWith("/authors/")) return ARTICLE_FRESH_SECONDS;
   return FRESH_SECONDS;
 }
-const NO_CACHE_PREFIXES = ["/admin", "/api", "/auth", "/_next/data", "/reader", "/search", "/verify-comment", "/newsletter/preferences", "/news-sitemap.xml", "/sitemap.xml", "/sitemaps/", "/feed.xml", "/feeds/"];
+// Sitemaps and feeds are now edge-cached for 5 minutes too (they were rebuilt from the database on every crawl);
+// anything Next marks no-store/private is still never cached.
+const NO_CACHE_PREFIXES = ["/admin", "/api", "/auth", "/_next/data", "/reader", "/search", "/verify-comment", "/newsletter/preferences"];
 const TRACKING = /^(utm_|fbclid$|gclid$|ref$|s$|t$)/;
 
 function isCacheable(request: Request, url: URL): boolean {
@@ -337,7 +351,7 @@ async function revalidateAndPurge(request: Request, url: URL, env: unknown, ctx:
   if (res.status !== 200) return res;
   try {
     const body = await res.clone().json();
-    const paths = ["/", "/top-stories", "/news", "/feed.xml", "/live"];
+    const paths = ["/", "/top-stories", "/news", "/feed.xml", "/live", "/news-sitemap.xml", "/sitemap.xml"];
     if (typeof body?.article === "string") paths.push(body.article, "/" + body.article.split("/")[1]);
     if (body?.path) {
       const live = String(body.path).replace(/^\/live\//, "").replace(/^\//, "");
