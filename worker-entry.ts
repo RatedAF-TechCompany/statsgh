@@ -34,15 +34,45 @@ export default {
           `\nKind: ${isRsc(request, u) ? "RSC (client navigation/prefetch)" : "HTML"}\nUA: ${(request.headers.get("user-agent") || "").slice(0, 160)}` +
           (excerpt ? `\n\nResponse excerpt:\n${excerpt}` : "")));
       }
+      // Never show visitors or crawlers a raw 5xx for a normal page request (the alert above still fires):
+      // answer with a small branded 503 + Retry-After, which crawlers treat as "come back later", not "broken".
+      if (res.status >= 500 && isHtmlPageRequest(request, new URL(request.url))) return friendlyErrorPage(request);
       return res;
     } catch (e: any) {
       const u = new URL(request.url);
       ctx.waitUntil(reportError(env, `Exception ${String(e?.name || "Error")}: ${String(e?.message || e).slice(0, 80)}`,
         `${request.method} ${u.pathname}${u.search}\nVersion: ${env.CF_VERSION_METADATA?.id || "?"}\n\n${String(e?.stack || e).slice(0, 4000)}`));
+      if (isHtmlPageRequest(request, u)) return friendlyErrorPage(request);
       throw e;
     }
   },
 };
+
+// ---- Graceful failure (28 Nov 2026): the shared database was starved of disk IO and Next answered raw 500s.
+function isHtmlPageRequest(request: Request, url: URL): boolean {
+  if (request.method !== "GET" && request.method !== "HEAD") return false;
+  if (isRsc(request, url)) return false; // client navigations fall back to a full page load on their own
+  if (/^\/(api|__|_next|og|admin|auth)(\/|$)/.test(url.pathname)) return false;
+  return (request.headers.get("accept") || "").includes("text/html");
+}
+function friendlyErrorPage(request: Request): Response {
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
+    `<meta name="robots" content="noindex"><title>StatsGH is catching its breath</title>` +
+    `<style>body{font-family:Georgia,serif;max-width:34rem;margin:15vh auto;padding:0 1rem;color:#121212}a{color:#E3120B}</style></head><body>` +
+    `<h1>StatsGH is catching its breath</h1><p>This page could not load just now. It is a temporary problem on our side, not something you did.</p>` +
+    `<p>Please try again in a minute, or go to the <a href="https://www.statsgh.com/">homepage</a>.</p></body></html>`;
+  return new Response(request.method === "HEAD" ? null : body, {
+    status: 503,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Retry-After": "30", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+  });
+}
+// Links built from a missing slug ("/trade-and-industry/null", "/null") can never exist: answer 404 at the edge
+// instead of letting Next hit the database for them (those lookups surfaced as 500s while the database was slow).
+function isJunkSlugPath(url: URL): boolean {
+  const segs = url.pathname.split("/").filter(Boolean);
+  const last = segs[segs.length - 1];
+  return last === "null" || last === "undefined" || last === "NaN";
+}
 
 // ---- Error alerts: email officeofnajib@gmail.com via public.sg_notifications (max 1 per error type per hour) ----
 const errorSeen = new Map<string, number>(); // per-isolate pre-filter; the database enforces the hourly limit globally
@@ -180,6 +210,9 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
     const m = url.pathname.match(/^\/authors\/([^/]+)\/?$/);
     if (m && !(PUBLIC_AUTHOR_SLUGS as readonly string[]).includes(m[1])) {
       return new Response(null, { status: 301, headers: { Location: `https://www.statsgh.com/authors/${DEFAULT_AUTHOR_SLUG}`, "Cache-Control": "public, max-age=3600" } });
+    }
+    if ((request.method === "GET" || request.method === "HEAD") && isJunkSlugPath(url)) {
+      return new Response(request.method === "HEAD" ? null : "Page not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=600", "X-Robots-Tag": "noindex" } });
     }
     if (url.pathname === "/__forms/submit") return request.method === "POST" ? submitForm(request, env) : new Response("not found", { status: 404 });
     if (url.pathname === "/__internal/mail") return request.method === "POST" ? internalMail(request, env) : new Response("not found", { status: 404 });
