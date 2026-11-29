@@ -14,6 +14,17 @@ export type CorrectionEntry = {
   material: boolean | null;
 };
 
+// Notes that only record a source-attribution tidy, not a factual correction (Zeb, 29 Nov 2026).
+// Exact wording only: a longer note that begins with the same sentence is a real correction and stays visible.
+const ROUTINE_SOURCE_NOTES = new Set([
+  "this article was updated to remove source references",
+  "this article was updated to remove third-party publication references",
+]);
+export function isRoutineSourceNote(summary: string | null | undefined): boolean {
+  const t = (summary || "").replace(/\s+/g, " ").trim().replace(/\.+$/, "").toLowerCase();
+  return ROUTINE_SOURCE_NOTES.has(t);
+}
+
 export async function fetchCorrectionsLog(): Promise<CorrectionEntry[]> {
   const [legacy, su] = await Promise.all([
     supabase.from("corrections").select("id, article_title, article_url, what_was_wrong, what_was_fixed, corrected_at").order("corrected_at", { ascending: false }),
@@ -31,6 +42,7 @@ export async function fetchCorrectionsLog(): Promise<CorrectionEntry[]> {
   for (const r of rows) {
     const a = arts.get(r.article_id);
     if (!a) continue; // unpublished article: not shown
+    if (isRoutineSourceNote(r.summary)) continue; // display filter only; the story_updates row is kept
     out.push({ id: r.id, date: r.posted_at, articleTitle: a.title, articleUrl: `/${a.category_slug}/${a.slug}`, wrong: null, fixed: null, summary: r.summary, material: r.is_material });
   }
   for (const c of (legacy.data ?? []) as { id: string; article_title: string; article_url: string; what_was_wrong: string; what_was_fixed: string; corrected_at: string }[]) {

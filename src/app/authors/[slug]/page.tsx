@@ -35,10 +35,19 @@ export default async function AuthorPage({ params }: P) {
   if (!a) notFound();
   const sb = createReadOnlyServerClient();
   const names = Array.from(new Set([a.display_name, ...(a.byline_aliases || [])]));
-  const [{ data: arts }, { data: reps }] = await Promise.all([
+  const noReps = Promise.resolve({ data: [] as { kind: string; edition: string }[] });
+  const [{ data: arts }, { data: scorecards }, { data: otherReps }] = await Promise.all([
     (a.none ? sb.from("articles").select("title, slug, category_slug, published_at, summary").limit(0) : a.all ? sb.from("articles").select("title, slug, category_slug, published_at, summary").eq("is_published", true) : sb.from("articles").select("title, slug, category_slug, published_at, summary").eq("is_published", true).in("author_name", names)).order("published_at", { ascending: false }).limit(50),
-    a.kind === "desk" ? sb.from("reports").select("kind, edition").order("edition", { ascending: false }).limit(12) : Promise.resolve({ data: [] as { kind: string; edition: string }[] }),
+    // Desk pages: only the latest 3 Economy Scorecards (Zeb, 29 Nov 2026). Other report kinds are unchanged.
+    a.kind === "desk" ? sb.from("reports").select("kind, edition").eq("kind", "economy-scorecard").order("edition", { ascending: false }).limit(3) : noReps,
+    a.kind === "desk" ? sb.from("reports").select("kind, edition").neq("kind", "economy-scorecard").order("edition", { ascending: false }).limit(12) : noReps,
   ]);
+  let scorecardShown = 0;
+  const reps = [...(scorecards ?? []), ...(otherReps ?? [])].filter((r) => {
+    if (r.kind !== "economy-scorecard") return true;
+    scorecardShown += 1;
+    return scorecardShown <= 3;
+  });
   const url = `https://www.statsgh.com/authors/${a.slug}`;
   const ld = a.kind === "desk"
     ? { "@context": "https://schema.org", "@type": "Organization", name: a.display_name, url, description: plainBio(a.bio) || undefined, parentOrganization: { "@type": "NewsMediaOrganization", name: "StatsGH", url: "https://www.statsgh.com" } }

@@ -1,6 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { fetchCorrectionsLog } from "@/lib/correctionsLog";
+import { fetchCorrectionsLog, isRoutineSourceNote } from "@/lib/correctionsLog";
 import { Header } from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
@@ -10,6 +10,7 @@ import { TextBlocks } from "@/components/TextBlocks";
 
 const Corrections = () => {
   const { data: corrections, isLoading } = useQuery({ queryKey: ["corrections-log"], queryFn: fetchCorrectionsLog });
+  const visible = (corrections ?? []).filter((c) => !isRoutineSourceNote(c.summary));
 
   return (
     <div className="min-h-screen bg-[#FFFFFF]">
@@ -37,13 +38,13 @@ const Corrections = () => {
             <Skeleton className="h-28 w-full skeleton-ft" />
             <Skeleton className="h-28 w-full skeleton-ft" />
           </div>
-        ) : !corrections || corrections.length === 0 ? (
+        ) : visible.length === 0 ? (
           <div className="border-t border-b border-[#D9D9D9] py-10 text-center">
             <p className="font-ui text-[15px] text-[#5B5B5B]">No corrections yet.</p>
           </div>
         ) : (
           <div className="space-y-0">
-            {corrections.map((c) => (
+            {visible.map((c) => (
               <article key={c.id} className="border-t border-[#D9D9D9] py-6">
                 <div className="font-ui text-[11px] uppercase tracking-[0.12em] text-[#5B5B5B] mb-2">
                   Corrected {format(new Date(c.date), "d MMMM yyyy")}
