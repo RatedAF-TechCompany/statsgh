@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TextBlocks } from "@/components/TextBlocks";
 
 const Corrections = () => {
   const { data: corrections, isLoading } = useQuery({ queryKey: ["corrections-log"], queryFn: fetchCorrectionsLog });
@@ -54,7 +55,7 @@ const Corrections = () => {
                 </h2>
                 <div className="space-y-2 font-serif text-[15px] leading-[1.7] text-[#3B3B3B]">
                   {c.summary ? (
-                    <p>{c.summary}</p>
+                    <TextBlocks text={c.summary} gap="mt-2" />
                   ) : (
                     <>
                       <p>

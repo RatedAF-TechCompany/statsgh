@@ -1,5 +1,6 @@
 // Deterministic news paragraphing. Shared verbatim by the site renderer
-// (src/lib/paragraphs.ts) and the publishing edge functions.
+// (src/lib/paragraphs.ts) and the publishing edge functions. 28 Nov 2026: the site copy also lists run-on
+// "Sources:" paragraphs (sourcesList); the edge-function copy is unchanged until those functions are redeployed.
 // Turns plain text, markdown, literal "\n" sequences or <p> HTML into short
 // <p> paragraphs: lead first, then 2–3 sentences each. Never changes wording.
 
@@ -102,6 +103,30 @@ function paragraphsFromText(blocks: string[], leadDone: { v: boolean }): string[
   return html;
 }
 
+// A run-on "Sources:" paragraph (label, then links separated by ". ") reads as a wall of text;
+// show it as the label plus a bulleted list. Wording is unchanged; only trailing separators go.
+const SOURCES_LABEL = /^<(strong|b)>\s*((?:Sources?|Further reading|Related|Read more)\s*:?)\s*<\/\1>\s*:?\s*/i;
+// Unbolded label: "Sources: <a>…</a>; <a>…</a>" (the colon is required here).
+const SOURCES_PLAIN = /^()((?:Sources?|Further reading)\s*:)\s+/i;
+function sourcesList(inner: string): string[] | null {
+  const lab = SOURCES_LABEL.exec(inner) || SOURCES_PLAIN.exec(inner);
+  if (!lab) return null;
+  const rest = inner.slice(lab[0].length);
+  const links = (rest.match(/<a\s/gi) || []).length;
+  // Split on the separators between sources: after a link, before a link, on "; ", or
+  // (plain-text lists) at sentence ends.
+  let split = rest.replace(/(<\/a>)\s*[.;·|]\s+/gi, "$1\u0000").replace(/([.;])\s+(?=<a\s)/gi, "$1\u0000");
+  if (links < 2) split = /;\s/.test(split) ? split.replace(/;\s+/g, "\u0000") : splitSentences(split).join("\u0000");
+  const items = split
+    .split("\u0000")
+    .map((x) => x.trim().replace(/\s*[.;]$/, ""))
+    .filter(Boolean);
+  const balanced = items.every((x) => (x.match(/<[a-z]/gi) || []).length === (x.match(/<\//g) || []).length);
+  if (items.length < 2 || !balanced) return null;
+  const label = lab[2].replace(/\s*:?$/, ":");
+  return [`<p><strong>${label}</strong></p>`, `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`];
+}
+
 function paragraphsFromHtml(src: string): string[] {
   const out: string[] = [];
   const leadDone = { v: false };
@@ -119,6 +144,8 @@ function paragraphsFromHtml(src: string): string[] {
     if (tag === "p" && !/class=/.test(m[2] || "")) {
       const inner = m[3].trim();
       if (!inner) continue;
+      const list = sourcesList(inner);
+      if (list) { out.push(...list); leadDone.v = true; continue; }
       // Split overlong <p> at sentence boundaries; keep inline HTML intact
       // (we only split where no tag is open across the boundary).
       const parts = inner.split(/<br\s*\/?>\s*(?:<br\s*\/?>)+|\n{2,}/i);

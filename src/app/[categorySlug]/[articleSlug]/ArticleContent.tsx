@@ -1,4 +1,5 @@
 "use client";
+import { TextBlocks } from "@/components/TextBlocks";
 import { withHouseAd } from "@/lib/house-ad";
 
 import { isOgCardUrl, KeyFigureTile, TreatedImg } from "@/components/SiteTile";
@@ -267,7 +268,7 @@ const ArticleContent = ({ article, updates = [] }: { article: any; updates?: Sto
           {article.research_scope?.trim() && !(article.body || "").includes("Research Scope") && (
             <aside className="mb-8 border border-[#D9D9D9] p-4">
               <h3 className="font-ui text-xs font-bold uppercase tracking-[0.12em] text-[#5B5B5B] mb-2">Research Scope</h3>
-              <p className="font-serif text-[15px] text-[#121212] whitespace-pre-line">{article.research_scope}</p>
+              <TextBlocks text={article.research_scope} className="font-serif text-[15px] text-[#121212]" gap="mt-2" />
             </aside>
           )}
 

@@ -1,4 +1,9 @@
 // BBC-style developing-story update box. Server/client safe (no DOM access).
+import { TextBlocks } from "@/components/TextBlocks";
+import { splitSentences, groupSentences } from "@/lib/paragraphs";
+
+// An overlong update summary is split into 2–3 sentence paragraphs (wording unchanged).
+const summaryParas = (t: string) => (t && t.length > 600 ? groupSentences(splitSentences(t)) : [t]);
 export type StoryUpdate = {
   id: string;
   posted_at: string;
@@ -27,9 +32,10 @@ function Item({ u, label }: { u: StoryUpdate; label: string }) {
   return (
     <li className="py-2 border-b border-[#E5E5E5] last:border-0">
       <p className="font-ui text-[14px] text-[#1A1A1A]">
-        <strong>{label}, {ukDateTime(u.posted_at)} GMT:</strong> {u.summary}
+        <strong>{label}, {ukDateTime(u.posted_at)} GMT:</strong> {summaryParas(u.summary)[0]}
       </p>
-      {u.body_md && <p className="font-ui text-[13px] text-[#3A3A3A] mt-1 whitespace-pre-line">{u.body_md}</p>}
+      {summaryParas(u.summary).slice(1).map((t, i) => <p key={i} className="font-ui text-[14px] text-[#1A1A1A] mt-1.5">{t}</p>)}
+      {u.body_md && <TextBlocks text={u.body_md} className="font-ui text-[13px] text-[#3A3A3A] mt-1" gap="mt-1.5" />}
     </li>
   );
 }
