@@ -30,7 +30,7 @@ function liveSessionDate(now: Date): string {
 }
 
 // The free feed sits behind several servers and some requests hang while others answer in well under a second, so
-// fire up to three staggered requests with short timeouts and take the first good answer.
+// fire six staggered requests (3.5 s timeout each; on 30 Nov roughly 1 in 5 single requests answered) and take the first good answer.
 async function fetchLiveOnce(signal: AbortSignal): Promise<LiveRow[]> {
   const r = await fetch(LIVE_URL, { headers: { "User-Agent": UA, Accept: "application/json" }, cache: "no-store", signal });
   if (!r.ok) throw new Error(`live HTTP ${r.status}`);
@@ -45,12 +45,12 @@ async function fetchLive(): Promise<LiveRow[] | null> {
   const ctl = new AbortController();
   const attempt = (delay: number) => new Promise<LiveRow[]>((resolve, reject) => {
     const t = setTimeout(() => {
-      fetchLiveOnce(AbortSignal.any ? AbortSignal.any([ctl.signal, AbortSignal.timeout(4000)]) : AbortSignal.timeout(4000)).then(resolve, reject);
+      fetchLiveOnce(AbortSignal.any ? AbortSignal.any([ctl.signal, AbortSignal.timeout(3500)]) : AbortSignal.timeout(3500)).then(resolve, reject);
     }, delay);
     ctl.signal.addEventListener("abort", () => { clearTimeout(t); reject(new Error("aborted")); });
   });
   try {
-    const rows = await Promise.any([attempt(0), attempt(400), attempt(900)]);
+    const rows = await Promise.any([0, 200, 400, 700, 1000, 1400].map(attempt));
     return rows;
   } catch {
     return null;
