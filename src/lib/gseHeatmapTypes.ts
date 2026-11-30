@@ -26,6 +26,7 @@ export type HeatPayload = {
   generatedAt: string; // ISO, UTC
   market: { open: boolean; label: string; sessionDate: string; mode: "live" | "close"; pollSeconds: number };
   index: HeatIndex | null;
+  feed?: "used" | "failed" | "not-newer" | "skipped"; // diagnostics only, never shown
   baselines: Record<HeatPeriod, string | null>; // trade date each period is measured from (null = not available)
   stocks: HeatStock[];
 };

@@ -74,9 +74,11 @@ async function fetchDb(sinceDay: string) {
   return { rows, idx: ((idx || []) as any[]).map((r) => ({ trade_date: String(r.trade_date), gse_ci: Number(r.gse_ci) })) };
 }
 
-export async function buildGseHeatmap(now = new Date()): Promise<HeatPayload> {
+/** opts.live=false skips the live feed (used for the server-rendered first paint; the browser then fetches /api/gse-heatmap). */
+export async function buildGseHeatmap(now = new Date(), opts: { live?: boolean } = {}): Promise<HeatPayload> {
   const since = new Date(now.getTime() - 50 * 864e5);
-  const [live, db] = await Promise.all([fetchLive(), fetchDb(ymd(since))]);
+  const wantLive = opts.live !== false;
+  const [live, db] = await Promise.all([wantLive ? fetchLive() : Promise.resolve<LiveRow[] | null>(null), fetchDb(ymd(since))]);
 
   const byDate = new Map<string, Map<string, DbRow>>();
   for (const r of db.rows) {
@@ -152,7 +154,8 @@ export async function buildGseHeatmap(now = new Date()): Promise<HeatPayload> {
   const open = isTradingHours(now) && useLive;
   return {
     generatedAt: now.toISOString(),
-    market: { open, label: open ? "Market open" : "Market closed", sessionDate, mode: useLive ? "live" : "close", pollSeconds: isTradingHours(now) ? 60 : 600 },
+    market: { open, label: open ? "Market open" : !wantLive && isTradingHours(now) ? "Checking live prices" : "Market closed", sessionDate, mode: useLive ? "live" : "close", pollSeconds: isTradingHours(now) ? 60 : 600 },
+    feed: !wantLive ? "skipped" : !live ? "failed" : useLive ? "used" : "not-newer",
     index,
     baselines: { d1: sessionDate, w1: w1Day, m1: m1Day, ytd: YEAR_START_DATE },
     stocks,

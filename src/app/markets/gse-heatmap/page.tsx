@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta(
 
 export default async function Page() {
   let initial: HeatPayload | null = null;
-  try { initial = await buildGseHeatmap(); } catch (e) { console.error("gse-heatmap prefetch failed", e); }
+  try { initial = await buildGseHeatmap(new Date(), { live: false }); } catch (e) { console.error("gse-heatmap prefetch failed", e); }
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",

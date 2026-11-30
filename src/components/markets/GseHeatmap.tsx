@@ -21,7 +21,7 @@ export function useGseHeatmap(initial?: HeatPayload | null) {
     queryKey: ["gse-heatmap"],
     queryFn: fetchHeatmap,
     initialData: initial ?? undefined,
-    initialDataUpdatedAt: initial ? Date.parse(initial.generatedAt) : undefined,
+    initialDataUpdatedAt: 0, // server copy is the official close only: always fetch the live JSON on mount
     staleTime: 30_000,
     refetchInterval: (q) => ((q.state.data as HeatPayload | undefined)?.market.pollSeconds ?? 60) * 1000,
     refetchOnWindowFocus: true,
