@@ -29,17 +29,33 @@ function liveSessionDate(now: Date): string {
   return ymd(d);
 }
 
+// The free feed sits behind several servers and some requests hang while others answer in well under a second, so
+// fire up to three staggered requests with short timeouts and take the first good answer.
+async function fetchLiveOnce(signal: AbortSignal): Promise<LiveRow[]> {
+  const r = await fetch(LIVE_URL, { headers: { "User-Agent": UA, Accept: "application/json" }, cache: "no-store", signal });
+  if (!r.ok) throw new Error(`live HTTP ${r.status}`);
+  const j = await r.json();
+  if (!Array.isArray(j)) throw new Error("live: not an array");
+  const rows = j.filter((x: any) => x && typeof x.name === "string" && typeof x.price === "number" && isFinite(x.price) && x.price > 0)
+    .map((x: any) => ({ name: String(x.name).replace(/\*/g, "").trim().toUpperCase(), price: Number(x.price), change: Number(x.change) || 0, volume: Number(x.volume) || 0 }));
+  if (rows.length < 15) throw new Error("live: truncated"); // a short answer is treated as a failure
+  return rows;
+}
 async function fetchLive(): Promise<LiveRow[] | null> {
+  const ctl = new AbortController();
+  const attempt = (delay: number) => new Promise<LiveRow[]>((resolve, reject) => {
+    const t = setTimeout(() => {
+      fetchLiveOnce(AbortSignal.any ? AbortSignal.any([ctl.signal, AbortSignal.timeout(4000)]) : AbortSignal.timeout(4000)).then(resolve, reject);
+    }, delay);
+    ctl.signal.addEventListener("abort", () => { clearTimeout(t); reject(new Error("aborted")); });
+  });
   try {
-    const r = await fetch(LIVE_URL, { headers: { "User-Agent": UA, Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(8000) });
-    if (!r.ok) return null;
-    const j = await r.json();
-    if (!Array.isArray(j)) return null;
-    const rows = j.filter((x: any) => x && typeof x.name === "string" && typeof x.price === "number" && isFinite(x.price) && x.price > 0)
-      .map((x: any) => ({ name: String(x.name).replace(/\*/g, "").trim().toUpperCase(), price: Number(x.price), change: Number(x.change) || 0, volume: Number(x.volume) || 0 }));
-    return rows.length >= 15 ? rows : null; // a truncated answer is treated as a failure
+    const rows = await Promise.any([attempt(0), attempt(400), attempt(900)]);
+    return rows;
   } catch {
     return null;
+  } finally {
+    ctl.abort();
   }
 }
 

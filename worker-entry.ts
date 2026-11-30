@@ -335,6 +335,7 @@ async function edgeCached(request: Request, url: URL, env: unknown, ctx: any): P
   const hit = await cache.match(key);
   if (hit) {
     const age = (Date.now() - Number(hit.headers.get("x-edge-cached-at") || 0)) / 1000;
+    hitRef = hit.clone();
     const fresh = Number(hit.headers.get("x-edge-fresh") || FRESH_SECONDS);
     const out = new Response(hit.body, hit);
     out.headers.delete("x-edge-fresh");
@@ -375,11 +376,26 @@ async function gseHeatmapCached(request: Request, url: URL, env: unknown, ctx: a
   const cache = (caches as any).default as Cache;
   const key = new Request(`https://${CANONICAL_HOST}/api/gse-heatmap?__gen=gse1`, { method: "GET" });
   const fresh = gseTrading() ? 60 : 300;
+  let hitRef: Response | undefined;
   const build = async (): Promise<Response | null> => {
+    const hit = hitRef;
     const res = await origin(new Request(`https://${CANONICAL_HOST}/api/gse-heatmap`, { headers: { accept: "application/json", "user-agent": "statsgh-edge" } }), url, env, ctx);
     if (res.status !== 200) return null;
-    const body = await res.text();
-    const out = new Response(body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "x-edge-cached-at": String(Date.now()), "Cache-Control": "public, max-age=86400" } });
+    let body = await res.text();
+    let liveAt = "";
+    try {
+      const j = JSON.parse(body);
+      if (j?.market?.mode === "live") liveAt = String(Date.now());
+      // If the live feed failed this time but we hold a live copy of the same session under 15 min old, keep it rather
+      // than flipping the map back to the previous close mid-session.
+      else if (hit && hit.headers.get("x-live-at") && Date.now() - Number(hit.headers.get("x-live-at")) < 15 * 60_000) {
+        const prev = await hit.clone().json().catch(() => null);
+        if (prev?.market?.mode === "live" && prev?.market?.sessionDate >= (j?.market?.sessionDate ?? "")) { body = JSON.stringify(prev); liveAt = String(hit.headers.get("x-live-at")); }
+      }
+    } catch {}
+    const headers: Record<string, string> = { "Content-Type": "application/json; charset=utf-8", "x-edge-cached-at": String(Date.now()), "Cache-Control": "public, max-age=86400" };
+    if (liveAt) headers["x-live-at"] = liveAt;
+    const out = new Response(body, { status: 200, headers });
     ctx.waitUntil(cache.put(key, out.clone()));
     return out;
   };
@@ -388,11 +404,13 @@ async function gseHeatmapCached(request: Request, url: URL, env: unknown, ctx: a
     o.headers.set("Cache-Control", "public, max-age=15");
     o.headers.set("x-edge-cache", state);
     o.headers.delete("x-edge-cached-at");
+    o.headers.delete("x-live-at");
     return o;
   };
   const hit = await cache.match(key);
   if (hit) {
     const age = (Date.now() - Number(hit.headers.get("x-edge-cached-at") || 0)) / 1000;
+    hitRef = hit.clone();
     if (age <= fresh) return send(hit, "HIT");
     ctx.waitUntil(build().catch(() => null));
     return send(hit, "STALE");
