@@ -335,7 +335,6 @@ async function edgeCached(request: Request, url: URL, env: unknown, ctx: any): P
   const hit = await cache.match(key);
   if (hit) {
     const age = (Date.now() - Number(hit.headers.get("x-edge-cached-at") || 0)) / 1000;
-    hitRef = hit.clone();
     const fresh = Number(hit.headers.get("x-edge-fresh") || FRESH_SECONDS);
     const out = new Response(hit.body, hit);
     out.headers.delete("x-edge-fresh");
