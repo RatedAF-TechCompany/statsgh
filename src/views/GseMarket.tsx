@@ -91,6 +91,7 @@ const GseMarket = ({ lead }: { lead?: string } = {}) => {
         <Link to="/markets/forex" className="underline text-[#E3120B]">Forex</Link>
         <Link to="/markets/rates" className="underline text-[#E3120B]">Interest rates</Link>
         <span className="font-bold">GSE</span>
+        <Link to="/markets/gse-heatmap" className="underline text-[#E3120B]">Heat map</Link>
       </nav>
       <GseTicker />
 

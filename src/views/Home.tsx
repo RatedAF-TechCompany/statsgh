@@ -14,6 +14,7 @@ import { FTSectionLabel } from "@/components/home/FTSectionLabel";
 import { StoryItem } from "@/components/home/StoryItem";
 import { HomeKeyNumbers } from "@/components/home/HomeKeyNumbers";
 import { HomeGseMarkets } from "@/components/home/HomeGseMarkets";
+import { HomeGseHeatmap } from "@/components/home/HomeGseHeatmap";
 import { SITE_SECTIONS, getSectionLabel } from "@/lib/navigation";
 import { getSectionForCategory } from "@/lib/sectionMapping";
 import {
@@ -123,6 +124,8 @@ const Home = ({ initialArticles, initialMostRead, initialLive }: HomeProps = {})
             <HouseAd />
 
             <HomeKeyNumbers />
+
+            <HomeGseHeatmap />
 
             {/* ═══ ZONE B — SPOTLIGHT ═══ */}
             {spotlightStories.length >= 3 && (

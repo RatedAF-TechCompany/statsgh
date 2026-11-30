@@ -219,6 +219,7 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
     const alias = EDGE_REDIRECTS[url.pathname.replace(/\/+$/, "") || "/"];
     if (alias && (request.method === "GET" || request.method === "HEAD")) return permanent(`https://${CANONICAL_HOST}${alias}`);
     if (url.pathname === "/api/revalidate" || url.pathname === "/api/revalidate-live") return revalidateAndPurge(request, url, env, ctx as any);
+    if (url.pathname === "/api/gse-heatmap" && (request.method === "GET" || request.method === "HEAD")) return gseHeatmapCached(request, url, env, ctx as any);
     if (!isCacheable(request, url)) return origin(request, url, env, ctx);
     return edgeCached(request, url, env, ctx as any);
   }
@@ -285,6 +286,7 @@ function freshSeconds(url: URL, status: number): number {
   if (status === 404) return NOT_FOUND_FRESH_SECONDS;
   if (url.pathname.startsWith("/og/")) return OG_FRESH_SECONDS;
   if (url.pathname === "/live" || url.pathname.startsWith("/live/")) return 60;
+  if (url.pathname === "/markets/gse-heatmap") return 60; // live market map: the page also polls /api/gse-heatmap
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (HUB_PATHS.has(path)) return FRESH_SECONDS;
   if (DATA_PREFIXES.some((p) => path === p.replace(/\/$/, "") || path.startsWith(p.endsWith("/") ? p : p + "/"))) return DATA_FRESH_SECONDS;
@@ -305,7 +307,7 @@ function isCacheable(request: Request, url: URL): boolean {
 }
 
 // Bump CACHE_GEN to drop every edge HTML copy at once (zone purge isn't available to the deploy token).
-const CACHE_GEN = "12"; // 23 Nov 2026: Calabashe house-ad href to homepage
+const CACHE_GEN = "13"; // 30 Nov 2026: GSE heat map on homepage + nav link
 function cacheKey(url: URL): Request {
   const k = new URL(url.toString());
   k.searchParams.set("__gen", CACHE_GEN);
@@ -361,4 +363,41 @@ async function revalidateAndPurge(request: Request, url: URL, env: unknown, ctx:
     await Promise.all(paths.map((p) => cache.delete(cacheKey(new URL(`https://${CANONICAL_HOST}${p}`)))));
   } catch {}
   return res;
+}
+
+// ---- GSE heat map JSON (30 Nov 2026). Edge copy fresh for 60s in GSE trading hours (Mon-Fri 10:00-15:00 GMT) and
+// 5 min otherwise; a stale copy is served while one background rebuild runs, and kept if the rebuild fails.
+function gseTrading(d = new Date()): boolean {
+  const day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+  return day >= 1 && day <= 5 && m >= 600 && m < 900;
+}
+async function gseHeatmapCached(request: Request, url: URL, env: unknown, ctx: any): Promise<Response> {
+  const cache = (caches as any).default as Cache;
+  const key = new Request(`https://${CANONICAL_HOST}/api/gse-heatmap?__gen=gse1`, { method: "GET" });
+  const fresh = gseTrading() ? 60 : 300;
+  const build = async (): Promise<Response | null> => {
+    const res = await origin(new Request(`https://${CANONICAL_HOST}/api/gse-heatmap`, { headers: { accept: "application/json", "user-agent": "statsgh-edge" } }), url, env, ctx);
+    if (res.status !== 200) return null;
+    const body = await res.text();
+    const out = new Response(body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "x-edge-cached-at": String(Date.now()), "Cache-Control": "public, max-age=86400" } });
+    ctx.waitUntil(cache.put(key, out.clone()));
+    return out;
+  };
+  const send = (r: Response, state: string) => {
+    const o = new Response(request.method === "HEAD" ? null : r.body, r);
+    o.headers.set("Cache-Control", "public, max-age=15");
+    o.headers.set("x-edge-cache", state);
+    o.headers.delete("x-edge-cached-at");
+    return o;
+  };
+  const hit = await cache.match(key);
+  if (hit) {
+    const age = (Date.now() - Number(hit.headers.get("x-edge-cached-at") || 0)) / 1000;
+    if (age <= fresh) return send(hit, "HIT");
+    ctx.waitUntil(build().catch(() => null));
+    return send(hit, "STALE");
+  }
+  const built = await build().catch(() => null);
+  if (built) return send(built, "MISS");
+  return new Response(JSON.stringify({ error: "unavailable" }), { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }

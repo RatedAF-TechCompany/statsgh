@@ -6,6 +6,7 @@ export const SITE_SECTIONS = [
   { label: "Markets & Data", slug: "markets-data", href: "/markets-data" },
   { label: "Markets", slug: "markets-forex", href: "/markets/forex" },
   { label: "GSE", slug: "markets-gse", href: "/markets/gse" },
+  { label: "GSE Heat Map", slug: "markets-gse-heatmap", href: "/markets/gse-heatmap" },
   { label: "Fuel & Cedi", slug: "trackers-fuel-and-cedi", href: "/trackers/fuel-and-cedi" },
   { label: "Inflation", slug: "trackers-cpi", href: "/trackers/cpi" },
   { label: "Indicators", slug: "indicators", href: "/indicators" },
