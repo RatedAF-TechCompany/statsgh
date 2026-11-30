@@ -41,7 +41,35 @@ async function fetchLiveOnce(signal: AbortSignal): Promise<LiveRow[]> {
   if (rows.length < 15) throw new Error("live: truncated"); // a short answer is treated as a failure
   return rows;
 }
+function parseLive(j: unknown): LiveRow[] {
+  if (!Array.isArray(j)) throw new Error("live: not an array");
+  const rows = j.filter((x: any) => x && typeof x.name === "string" && typeof x.price === "number" && isFinite(x.price) && x.price > 0)
+    .map((x: any) => ({ name: String(x.name).replace(/\*/g, "").trim().toUpperCase(), price: Number(x.price), change: Number(x.change) || 0, volume: Number(x.volume) || 0 }));
+  if (rows.length < 15) throw new Error("live: truncated");
+  return rows;
+}
+
+// Preferred path: the statsgh-gse-feed helper Worker over the GSE_FEED Service Binding (this Worker's
+// global_fetch_strictly_public flag makes direct requests to the feed time out). A copy older than 15 minutes is ignored.
+async function fetchViaBinding(): Promise<LiveRow[] | null | undefined> {
+  let svc: { fetch: (r: Request) => Promise<Response> } | undefined;
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    svc = (getCloudflareContext().env as any)?.GSE_FEED;
+  } catch { return undefined; }
+  if (!svc) return undefined;
+  try {
+    const r = await svc.fetch(new Request("https://gse-feed/live"));
+    if (!r.ok) return null;
+    const at = Number(r.headers.get("x-feed-fetched-at") || 0);
+    if (!at || Date.now() - at > 15 * 60_000) return null;
+    return parseLive(await r.json());
+  } catch { return null; }
+}
+
 async function fetchLive(): Promise<LiveRow[] | null> {
+  const viaBinding = await fetchViaBinding();
+  if (viaBinding !== undefined) return viaBinding;
   const ctl = new AbortController();
   const attempt = (delay: number) => new Promise<LiveRow[]>((resolve, reject) => {
     const t = setTimeout(() => {
