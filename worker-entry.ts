@@ -307,7 +307,7 @@ function isCacheable(request: Request, url: URL): boolean {
 }
 
 // Bump CACHE_GEN to drop every edge HTML copy at once (zone purge isn't available to the deploy token).
-const CACHE_GEN = "13"; // 30 Nov 2026: GSE heat map on homepage + nav link
+const CACHE_GEN = "14"; // 2 Dec 2026: GA4 tag (G-YW3MZTP16K) on every page
 function cacheKey(url: URL): Request {
   const k = new URL(url.toString());
   k.searchParams.set("__gen", CACHE_GEN);

@@ -13,11 +13,11 @@ const routerShim = path.resolve(__dirname, "src/compat/react-router-dom.tsx");
 // "Content-Security-Policy" once the report-only run is clean.
 const CSP_DIRECTIVES = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cloudflareinsights.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cloudflareinsights.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com",
   "frame-src https:",
   "media-src 'self' https:",
   "worker-src 'self' blob:",
@@ -72,6 +72,8 @@ const nextConfig = {
   env: {
     // Cloudflare Web Analytics site token (public, not a secret). Empty = beacon not rendered.
     NEXT_PUBLIC_CF_BEACON_TOKEN: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN ?? process.env.CF_BEACON_TOKEN ?? "",
+    // GA4 measurement ID (public, form G-XXXXXXXX). Empty = tag not rendered. Set at build time.
+    NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID ?? "G-YW3MZTP16K",
     NEXT_PUBLIC_SUPABASE_URL:
       process.env.NEXT_PUBLIC_SUPABASE_URL ??
       process.env.VITE_SUPABASE_URL ??

@@ -7,6 +7,8 @@ import Providers from "./providers";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import Script from "next/script";
 import { PhotoFilterDefs } from "@/components/SiteTile";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { GA_ID } from "@/lib/ga";
 
 // Cloudflare Web Analytics. The site is served by a Worker, so Cloudflare's automatic beacon
 // injection never runs; load it explicitly on every page. "spa": true makes the beacon record
@@ -115,6 +117,23 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <PhotoFilterDefs />
         <Providers>{children}<InstallPrompt /></Providers>
+        {GA_ID ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${GA_ID}', { send_page_view: false });
+              `}
+            </Script>
+          </>
+        ) : null}
+        <GoogleAnalytics />
         {CF_BEACON_TOKEN ? (
           <Script
             id="cf-web-analytics"
