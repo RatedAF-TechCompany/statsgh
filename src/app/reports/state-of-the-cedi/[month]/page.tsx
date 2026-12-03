@@ -8,8 +8,11 @@ import { MiniChart, PageShell, ShareBar } from "@/components/vault/VaultBits";
 import { chg, fmtDate, monthLabel } from "@/lib/reports";
 
 type P = { params: Promise<{ month: string }> };
-const load = async (m: string) =>
-  (await createReadOnlyServerClient().from("reports").select("*").eq("kind", "state-of-the-cedi").eq("edition", m).maybeSingle()).data;
+const load = async (m: string) => {
+  const { data, error } = await createReadOnlyServerClient().from("reports").select("*").eq("kind", "state-of-the-cedi").eq("edition", m).maybeSingle();
+  if (error) throw error; // database error: 5xx, never a 404 + noindex for a real report
+  return data;
+};
 const NAMES: Record<string, string> = { USDGHS: "US dollar", GBPGHS: "Pound sterling", EURGHS: "Euro" };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {

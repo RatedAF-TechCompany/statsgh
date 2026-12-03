@@ -10,8 +10,11 @@ import { BOG_URLS } from "@/lib/bogRates";
 import { GSE_URL } from "@/lib/gse";
 
 type P = { params: Promise<{ date: string }> };
-const load = async (date: string) =>
-  (await createReadOnlyServerClient().from("reports").select("*").eq("kind", "economy-scorecard").eq("edition", date).maybeSingle()).data;
+const load = async (date: string) => {
+  const { data, error } = await createReadOnlyServerClient().from("reports").select("*").eq("kind", "economy-scorecard").eq("edition", date).maybeSingle();
+  if (error) throw error; // database error: 5xx, never a 404 + noindex for a real report
+  return data;
+};
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { date } = await params;

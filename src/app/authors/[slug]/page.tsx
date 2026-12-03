@@ -20,7 +20,11 @@ const EDITORS: Record<string, any> = {
 // Bios may carry light Markdown and paragraph breaks (rendered by TextBlocks); metadata and JSON-LD get plain text.
 const plainBio = (bio?: string | null) => (bio || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 const load = async (slug: string): Promise<any> => slug === IN_HOUSE.slug ? IN_HOUSE : EDITORS[slug] ? EDITORS[slug] :
-  (await createReadOnlyServerClient().from("authors").select("*").eq("slug", slug).eq("is_active", true).maybeSingle()).data;
+  await (async () => {
+    const { data, error } = await createReadOnlyServerClient().from("authors").select("*").eq("slug", slug).eq("is_active", true).maybeSingle();
+    if (error) throw error; // database error: 5xx, never a 404 + noindex for a real author
+    return data;
+  })();
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const a = await load((await params).slug);

@@ -13,13 +13,14 @@ export default async function LegacyArticlePage({
   const { slug } = await params;
   const supabase = createReadOnlyServerClient();
 
-  const { data: article } = await supabase
+  const { data: article, error: lookupError } = await supabase
     .from("articles")
     .select("slug, category_slug")
     .eq("slug", slug)
     .eq("is_published", true)
     .maybeSingle();
 
+  if (lookupError) throw lookupError; // database error: 5xx, not a 404
   if (article?.category_slug) {
     permanentRedirect(`/${article.category_slug}/${article.slug}`);
   }

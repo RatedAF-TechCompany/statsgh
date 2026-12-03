@@ -29,7 +29,7 @@ export async function resolveArticleSlug(raw: string): Promise<{ slug: string; c
   for (let off = 0; off < 50_000; off += PAGE) {
     const { data, error } = await sb.from("articles").select("slug, category_slug").eq("is_published", true)
       .order("id", { ascending: true }).range(off, off + PAGE - 1);
-    if (error) return null;
+    if (error) throw error; // database error: let the page answer 5xx, not a 404
     rows.push(...((data ?? []) as any[]));
     if (!data || data.length < PAGE) break;
   }

@@ -13,7 +13,10 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const s = (await params).symbol.toUpperCase();
   const sum = await gseStockSummary(s);
   const m = pageMeta(`/markets/gse/${s}`, sum?.title ?? `${s} share price on the Ghana Stock Exchange`, sum?.description ?? `End-of-day ${s} share price, daily change, volume, price history and sector peers on the Ghana Stock Exchange.`);
-  return sum ? m : { ...m, robots: { index: false, follow: true } };
+  if (sum) return m;
+  // gseStockSummary swallows database errors, so "no summary" can mean a hiccup. Only noindex when the
+  // symbol truly has no price history; fetchGseHistory throws on a database error (5xx, not noindex).
+  return (await fetchGseHistory(s)).length ? m : { ...m, robots: { index: false, follow: true } };
 }
 export default async function Page({ params }: P) {
   const symbol = (await params).symbol.toUpperCase();

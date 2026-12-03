@@ -31,7 +31,11 @@ const getArticle = cache(async (articleSlug: string) => {
     .eq("is_published", true)
     .maybeSingle();
 
-  if (error || !article) {
+  // A database error must surface as a 5xx (the Worker turns it into a retryable 503), never as a
+  // 404 + noindex for a real story: Search Console reported those as "Not found (404)" and
+  // "Excluded by 'noindex' tag" for sitemap pages while the database was struggling (26 Nov 2026).
+  if (error) throw error;
+  if (!article) {
     return null;
   }
 
