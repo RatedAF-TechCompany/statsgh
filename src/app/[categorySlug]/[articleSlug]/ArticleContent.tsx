@@ -2,7 +2,7 @@
 import { TextBlocks } from "@/components/TextBlocks";
 import { withHouseAd } from "@/lib/house-ad";
 
-import { isOgCardUrl, KeyFigureTile, TreatedImg } from "@/components/SiteTile";
+import { heroCreditLabel, isOgCardUrl, KeyFigureTile, TreatedImg } from "@/components/SiteTile";
 import { useNavigate, Link } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -250,7 +250,7 @@ const ArticleContent = ({ article, updates = [] }: { article: any; updates?: Sto
               {(article.hero_image_caption || article.hero_image_credit) && (
                 <figcaption className="mt-2 font-ui text-[13px] text-[#5B5B5B]">
                   {article.hero_image_caption && <span className="block">{article.hero_image_caption}</span>}
-                  {article.hero_image_credit && <span className="block text-xs text-[#767676]">Photo: {article.hero_image_credit}</span>}
+                  {article.hero_image_credit && <span className="block text-xs text-[#767676]">{heroCreditLabel(article.hero_image_credit)}</span>}
                 </figcaption>
               )}
             </figure>

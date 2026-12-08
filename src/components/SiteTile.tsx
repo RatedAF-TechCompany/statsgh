@@ -33,6 +33,11 @@ export interface TileArticle {
 }
 
 export const isOgCardUrl = (url?: string | null) => typeof url === "string" && url.includes("/og/article/");
+/** In-house editorial illustrations (caricatures) are shown as drawn, without the photo duotone (Zeb, 8 Dec 2026). */
+export const isIllustrationUrl = (url?: string | null) => typeof url === "string" && url.includes("/images/editorial/illustrations/");
+/** Credit line under a hero: "Illustration: StatsGH" stays as written; plain photo credits get a "Photo:" prefix. */
+export const heroCreditLabel = (credit?: string | null) =>
+  !credit ? "" : /^(illustration|photo|photograph|graphic)s?\b\s*:/i.test(credit.trim()) ? credit.trim() : `Photo: ${credit.trim()}`;
 
 export function tileGroup(a: TileArticle): keyof typeof SECTION_TILE_COLOURS {
   // category first, then section (crime matched on either)
@@ -161,6 +166,13 @@ export function PhotoFilterDefs() {
 export function TreatedImg({ article, src, alt = "", className = "", eager = false, onError, itemProp }: {
   article: TileArticle; src: string; alt?: string; className?: string; eager?: boolean; onError?: () => void; itemProp?: string;
 }) {
+  if (isIllustrationUrl(src)) {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-[#F3EDE4]">
+        <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" onError={onError} itemProp={itemProp} className={`h-full w-full object-cover ${className}`} />
+      </div>
+    );
+  }
   const p = photoPalette(article);
   return (
     <div className={`photo-treat photo-treat-${p} relative h-full w-full overflow-hidden`}>

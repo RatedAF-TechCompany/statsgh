@@ -1,4 +1,5 @@
 "use client";
+import { heroCreditLabel } from "@/components/SiteTile";
 import { TextBlocks } from "@/components/TextBlocks";
 import { ArticleImage } from "@/components/SiteTile";
 import { highlightNumbersInHtml } from "@/lib/safe-html";
@@ -388,7 +389,7 @@ const ArticleDetail = () => {
               {(article.hero_image_caption || article.hero_image_credit) && (
                 <figcaption className="mt-2 font-ui text-[13px] text-[#5B5B5B]">
                   {article.hero_image_caption && <span className="block">{article.hero_image_caption}</span>}
-                  {article.hero_image_credit && <span className="block text-xs text-[#767676]">Photo: {article.hero_image_credit}</span>}
+                  {article.hero_image_credit && <span className="block text-xs text-[#767676]">{heroCreditLabel(article.hero_image_credit)}</span>}
                 </figcaption>
               )}
             </figure>
