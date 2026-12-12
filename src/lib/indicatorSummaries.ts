@@ -165,9 +165,9 @@ export const gseStockSummary = cache(async (symbol: string): Promise<Summary | n
   if (!l) return null;
   const day = fmtDay(l.trade_date);
   const name = nameOf(l);
-  const lead = `${name} (${symbol}) closed at GH₵${num(Number(l.close), 2)} on ${day}${l.change_percent != null ? ` (${signed(Number(l.change_percent))}%)` : ""}${l.volume ? `, with ${Number(l.volume).toLocaleString("en-GB")} shares traded` : ""}. End-of-day price from the Ghana Stock Exchange.`;
+  const lead = `${name} (${symbol}) closed at GHS ${num(Number(l.close), 2)} on ${day}${l.change_percent != null ? ` (${signed(Number(l.change_percent))}%)` : ""}${l.volume ? `, with ${Number(l.volume).toLocaleString("en-GB")} shares traded` : ""}. End-of-day price from the Ghana Stock Exchange.`;
   return {
-    title: `${symbol} share price GH₵${num(Number(l.close), 2)} (${day}) on the Ghana Stock Exchange`,
+    title: `${symbol} share price GHS ${num(Number(l.close), 2)} (${day}) on the Ghana Stock Exchange`,
     description: lead,
     lead,
     jsonLd: dataset(`/markets/gse/${symbol}`, `${name} (${symbol}) end-of-day share price`, `Daily closing price, change and volume for ${name} on the Ghana Stock Exchange.`,

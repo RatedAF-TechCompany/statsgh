@@ -31,9 +31,11 @@ export async function fetchGseIndex(limit = 120): Promise<GseIndex[]> {
 }
 
 export async function fetchGseHistory(symbol: string): Promise<GsePrice[]> {
-  const { data, error } = await supabase.from("gse_daily_prices").select("*").eq("symbol", symbol).order("trade_date", { ascending: true }).limit(1000);
+  // Newest 1,000 sessions, then oldest-first for callers. History now starts in Jan 2024, and an
+  // ascending query with the 1,000-row API cap would eventually return only the oldest rows.
+  const { data, error } = await supabase.from("gse_daily_prices").select("*").eq("symbol", symbol).order("trade_date", { ascending: false }).limit(1000);
   if (error) throw error;
-  return (data || []) as unknown as GsePrice[];
+  return ((data || []) as unknown as GsePrice[]).slice().reverse();
 }
 
 /** 30-day move per symbol: latest close vs the first stored close on or after 30 days before that day (one request). */
@@ -55,6 +57,6 @@ export async function fetchGse30d(latest: GsePrice[]): Promise<Record<string, nu
 }
 
 export const pct = (v: number | null | undefined) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(2)}%`);
-export const ghs = (v: number | null | undefined) => (v == null ? "—" : `GH₵${v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+export const ghs = (v: number | null | undefined) => (v == null ? "—" : `GHS ${v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 export const intl = (v: number | null | undefined) => (v == null ? "—" : v.toLocaleString("en-GB"));
 export const changeCls = (v: number | null | undefined) => (v == null || v === 0 ? "text-[#5B5B5B]" : v > 0 ? "text-[#2E7D32]" : "text-[#E3120B]");
