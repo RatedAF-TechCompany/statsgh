@@ -41,6 +41,8 @@ function highlightNumbers(html: string) {
 }
 
 const ArticleContent = ({ article, updates = [] }: { article: any; updates?: StoryUpdate[] }) => {
+  // A real photo or illustration (not the auto-generated /og chart card).
+  const hasEditorialImage = Boolean(article.hero_image_url) && !isOgCardUrl(article.hero_image_url);
   const byline = bylineFor(article.author_name);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -203,6 +205,25 @@ const ArticleContent = ({ article, updates = [] }: { article: any; updates?: Sto
             </p>
           )}
 
+          {/* Hero image: Economist-style placement and caption (Zeb, 14 Dec 2026).
+              Order on economist.com: headline, standfirst, then a 16:9 image the width of the text column,
+              a small sans credit line ("Photograph: ..." / "Illustration: ...", ~15px, grey, small caps),
+              then the date/byline and body. Stories with the auto /og chart card keep the old layout below,
+              so only articles carrying a real image or illustration get this treatment. */}
+          {hasEditorialImage && (
+            <figure className="mt-1 mb-6">
+              <div className="w-full aspect-[16/9]"><TreatedImg article={article as any} src={article.hero_image_url} alt={article.hero_image_caption || article.title} itemProp="image" eager /></div>
+              {(article.hero_image_caption || article.hero_image_credit) && (
+                <figcaption className="mt-1 font-ui text-[13px] leading-5 text-[#595959]">
+                  {article.hero_image_caption && <span className="block">{article.hero_image_caption}</span>}
+                  {article.hero_image_credit && (
+                    <span className="block text-[15px] leading-5 text-[#595959] [font-variant-caps:small-caps] [font-variant-ligatures:none]">{heroCreditLabel(article.hero_image_credit)}</span>
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          )}
+
           {/* Byline */}
           <div className="border-t border-b border-[#D9D9D9] py-3 mb-8">
             <div className="flex items-center justify-between">
@@ -244,7 +265,7 @@ const ArticleContent = ({ article, updates = [] }: { article: any; updates?: Sto
           <KeyNumbers articleId={article.id} keyData={article.key_data} whyItMatters={(article as any).why_it_matters} />
 
           {/* Hero Image */}
-          {article.hero_image_url && (
+          {article.hero_image_url && !hasEditorialImage && (
             <figure className="mb-10">
               {isOgCardUrl(article.hero_image_url) ? <div className="w-full aspect-[16/9]"><KeyFigureTile article={article as any} size="lg" plain /></div> : <div className="w-full aspect-[16/9]"><TreatedImg article={article as any} src={article.hero_image_url} alt={article.title} itemProp="image" eager /></div>}
               {(article.hero_image_caption || article.hero_image_credit) && (
