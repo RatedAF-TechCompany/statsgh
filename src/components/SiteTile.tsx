@@ -169,7 +169,7 @@ export function TreatedImg({ article, src, alt = "", className = "", eager = fal
   if (isIllustrationUrl(src)) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-[#F3EDE4]">
-        <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" onError={onError} itemProp={itemProp} className={`h-full w-full object-cover ${className}`} />
+        <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" onError={onError} itemProp={itemProp} className={`no-treat h-full w-full object-cover ${className}`} />
       </div>
     );
   }
