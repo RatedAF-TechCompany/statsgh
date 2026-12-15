@@ -1,0 +1,134 @@
+[
+ {
+  "file": "statsgh_banner_300x250_A.png",
+  "file_2x": "statsgh_banner_300x250_A@2x.png",
+  "width": 300,
+  "height": 250,
+  "variant": "A",
+  "headline": "Speak to a doctor today.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=300x250_a",
+  "alt": "Calabashe: Speak to a doctor today. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "In-article / sidebar (desktop + mobile)"
+ },
+ {
+  "file": "statsgh_banner_728x90_A.png",
+  "file_2x": "statsgh_banner_728x90_A@2x.png",
+  "width": 728,
+  "height": 90,
+  "variant": "A",
+  "headline": "Speak to a doctor today.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=728x90_a",
+  "alt": "Calabashe: Speak to a doctor today. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Header or footer leaderboard (desktop/tablet)"
+ },
+ {
+  "file": "statsgh_banner_320x50_A.png",
+  "file_2x": "statsgh_banner_320x50_A@2x.png",
+  "width": 320,
+  "height": 50,
+  "variant": "A",
+  "headline": "Speak to a doctor today.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=320x50_a",
+  "alt": "Calabashe: Speak to a doctor today. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Mobile sticky footer or inline"
+ },
+ {
+  "file": "statsgh_banner_160x600_A.png",
+  "file_2x": "statsgh_banner_160x600_A@2x.png",
+  "width": 160,
+  "height": 600,
+  "variant": "A",
+  "headline": "Speak to a doctor today.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=160x600_a",
+  "alt": "Calabashe: Speak to a doctor today. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Desktop sidebar skyscraper"
+ },
+ {
+  "file": "statsgh_banner_300x250_B.png",
+  "file_2x": "statsgh_banner_300x250_B@2x.png",
+  "width": 300,
+  "height": 250,
+  "variant": "B",
+  "headline": "A doctor calls you back.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=300x250_b",
+  "alt": "Calabashe: A doctor calls you back. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "In-article / sidebar (desktop + mobile)"
+ },
+ {
+  "file": "statsgh_banner_728x90_B.png",
+  "file_2x": "statsgh_banner_728x90_B@2x.png",
+  "width": 728,
+  "height": 90,
+  "variant": "B",
+  "headline": "A doctor calls you back.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=728x90_b",
+  "alt": "Calabashe: A doctor calls you back. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Header or footer leaderboard (desktop/tablet)"
+ },
+ {
+  "file": "statsgh_banner_320x50_B.png",
+  "file_2x": "statsgh_banner_320x50_B@2x.png",
+  "width": 320,
+  "height": 50,
+  "variant": "B",
+  "headline": "A doctor calls you back.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=320x50_b",
+  "alt": "Calabashe: A doctor calls you back. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Mobile sticky footer or inline"
+ },
+ {
+  "file": "statsgh_banner_160x600_B.png",
+  "file_2x": "statsgh_banner_160x600_B@2x.png",
+  "width": 160,
+  "height": 600,
+  "variant": "B",
+  "headline": "A doctor calls you back.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=160x600_b",
+  "alt": "Calabashe: A doctor calls you back. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Desktop sidebar skyscraper"
+ },
+ {
+  "file": "statsgh_banner_300x250_C.png",
+  "file_2x": "statsgh_banner_300x250_C@2x.png",
+  "width": 300,
+  "height": 250,
+  "variant": "C",
+  "headline": "Health question? Ask a doctor.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=300x250_c",
+  "alt": "Calabashe: Health question? Ask a doctor. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "In-article / sidebar (desktop + mobile)"
+ },
+ {
+  "file": "statsgh_banner_728x90_C.png",
+  "file_2x": "statsgh_banner_728x90_C@2x.png",
+  "width": 728,
+  "height": 90,
+  "variant": "C",
+  "headline": "Health question? Ask a doctor.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=728x90_c",
+  "alt": "Calabashe: Health question? Ask a doctor. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Header or footer leaderboard (desktop/tablet)"
+ },
+ {
+  "file": "statsgh_banner_320x50_C.png",
+  "file_2x": "statsgh_banner_320x50_C@2x.png",
+  "width": 320,
+  "height": 50,
+  "variant": "C",
+  "headline": "Health question? Ask a doctor.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=320x50_c",
+  "alt": "Calabashe: Health question? Ask a doctor. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Mobile sticky footer or inline"
+ },
+ {
+  "file": "statsgh_banner_160x600_C.png",
+  "file_2x": "statsgh_banner_160x600_C@2x.png",
+  "width": 160,
+  "height": 600,
+  "variant": "C",
+  "headline": "Health question? Ask a doctor.",
+  "link": "https://calabashe.com/book?utm_source=statsgh&utm_medium=banner&utm_campaign=phone_consult&utm_content=160x600_c",
+  "alt": "Calabashe: Health question? Ask a doctor. Phone consultation with a doctor, GHS 50. Book at calabashe.com/book",
+  "placement": "Desktop sidebar skyscraper"
+ }
+]

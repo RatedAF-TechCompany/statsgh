@@ -1,5 +1,8 @@
 "use client";
-import HouseAd from "@/components/HouseAd";
+import { Fragment } from "react";
+import { CalabasheBanner } from "@/components/CalabasheBanner";
+import { CalabasheContextualCard } from "@/components/CalabasheContextualCard";
+import { isHealthPage } from "@/lib/calabashe-ads";
 import { HeroSlot, CompactFigure, isOgCardUrl, TreatedImg } from "@/components/SiteTile";
 import { FollowButton } from "@/components/FollowButton";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -147,13 +150,14 @@ const Category = ({ initialArticles }: { initialArticles?: any[] } = {}) => {
                 </div>
               </article>
             )}
-            <HouseAd />
+            <CalabasheBanner placement="sectionFeed" mobile="300x250" desktop="728x90" />
+            {isHealthPage([categoryParam, String(categoryLabel)]) && <CalabasheContextualCard pageSlug={String(categoryParam || categorySlug || "health")} />}
 
             {/* Rest of articles */}
             <div className="space-y-0">
-              {restArticles.map((article) => (
+              {restArticles.map((article, idx) => (
+                <Fragment key={article.id}>
                 <article
-                  key={article.id}
                   className="relative py-4 border-b border-[#D9D9D9] group flex gap-4"
                 >
                   <div className="flex-1 min-w-0">
@@ -185,6 +189,10 @@ const Category = ({ initialArticles }: { initialArticles?: any[] } = {}) => {
                     </div>
                   )}
                 </article>
+                {(idx + 1) % 6 === 0 && idx + 1 < restArticles.length && (
+                  <CalabasheBanner placement="sectionFeed" mobile="300x250" desktop="728x90" />
+                )}
+                </Fragment>
               ))}
             </div>
 

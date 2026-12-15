@@ -1,3 +1,4 @@
+import { CALABASHE_ADS } from "@/lib/calabashe-ads";
 // Calabashe telemedicine flyer (house ad, no ad network). Portrait 4:5, served as webp at 300w/600w.
 // Height is reserved via width/height + aspect-ratio so there is no layout shift; below the fold, so lazy-loaded.
 const HREF =
@@ -7,6 +8,7 @@ const LABEL =
   "Advertisement: book a phone appointment with a doctor on Calabashe (opens in a new tab)";
 
 export default function CalabasheFlyerAd({ className = "" }: { className?: string }) {
+  if (!CALABASHE_ADS.enabled || !CALABASHE_ADS.placements.homeRailFlyer) return null;
   return (
     <aside
       className={`calabashe-flyer-ad not-prose my-6 ${className}`}

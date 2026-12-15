@@ -1,5 +1,6 @@
 "use client";
-import HouseAd from "@/components/HouseAd";
+import { Fragment } from "react";
+import { CalabasheBanner } from "@/components/CalabasheBanner";
 import CalabasheFlyerAd from "@/components/CalabasheFlyerAd";
 import { fetchHeadlineFx } from "@/lib/bogRates";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -122,7 +123,7 @@ const Home = ({ initialArticles, initialMostRead, initialLive }: HomeProps = {})
               </div>
             </section>
 
-            <HouseAd />
+            <CalabasheBanner placement="homeFeed" mobile="300x250" desktop="728x90" />
 
             <HomeKeyNumbers />
 
@@ -153,7 +154,7 @@ const Home = ({ initialArticles, initialMostRead, initialLive }: HomeProps = {})
               </section>
             )}
 
-            <HouseAd />
+            <CalabasheBanner placement="homeFeed" mobile="300x250" desktop="728x90" />
 
             {/* ═══ ZONE C — MAIN + RIGHT RAIL ═══ */}
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-x-6 xl:gap-x-8">
@@ -173,18 +174,24 @@ const Home = ({ initialArticles, initialMostRead, initialLive }: HomeProps = {})
                       const bi = priority.indexOf(b.slug);
                       return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
                     });
+                  let blockNo = 0;
                   return orderedSections.map((section) => {
                     if (renderedSlugs.has(section.slug)) return null;
                     const arts = sectionArticles[section.slug];
                     if (!arts || arts.length === 0) return null;
                     renderedSlugs.add(section.slug);
+                    blockNo += 1;
                     return (
-                      <SectionBlock
-                        key={section.slug}
-                        sectionLabel={section.label}
-                        sectionSlug={section.slug}
-                        articles={arts as any}
-                      />
+                      <Fragment key={section.slug}>
+                        <SectionBlock
+                          sectionLabel={section.label}
+                          sectionSlug={section.slug}
+                          articles={arts as any}
+                        />
+                        {blockNo % 3 === 0 && blockNo <= 6 && (
+                          <CalabasheBanner placement="homeFeed" mobile="300x250" desktop="728x90" />
+                        )}
+                      </Fragment>
                     );
                   });
                 })()}
@@ -196,6 +203,7 @@ const Home = ({ initialArticles, initialMostRead, initialLive }: HomeProps = {})
                 <MostReadRail initialData={initialMostRead} />
                 <CalabasheFlyerAd />
                 <DataRail />
+                <CalabasheBanner placement="homeRailSkyscraper" desktop="160x600" className="hidden lg:block" />
               </div>
             </div>
 

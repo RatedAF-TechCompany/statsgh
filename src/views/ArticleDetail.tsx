@@ -5,7 +5,9 @@ import { ArticleImage } from "@/components/SiteTile";
 import { highlightNumbersInHtml } from "@/lib/safe-html";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { formatArticleBody } from "@/lib/paragraphs";
-import { withHouseAd } from "@/lib/house-ad";
+import { CalabasheBanner } from "@/components/CalabasheBanner";
+import { CalabasheContextualCard } from "@/components/CalabasheContextualCard";
+import { CALABASHE_ADS, articleExcluded, isHealthPage, splitAfterParagraph } from "@/lib/calabashe-ads";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Header } from "@/components/Header";
@@ -403,12 +405,35 @@ const ArticleDetail = () => {
           )}
 
           {/* Article Body */}
-          <section
-            data-article-body="true"
-            className="prose prose-lg max-w-none mb-8"
-            itemProp="articleBody"
-            dangerouslySetInnerHTML={{ __html: withHouseAd(linkCompanies(bodyWithHighlightedNumbers, companies)) }}
-          />
+          {(() => {
+            const bodyHtml = linkCompanies(bodyWithHighlightedNumbers, companies);
+            const showAd = CALABASHE_ADS.enabled && !articleExcluded([article.category_slug, (article as any).section]);
+            const [adHead, adTail] = showAd ? splitAfterParagraph(bodyHtml, 3) : [bodyHtml, ""];
+            const healthy = isHealthPage([article.category_slug, (article as any).section, article.title, (article as any).tags]);
+            return (
+              <>
+                <section
+                  data-article-body="true"
+                  className={showAd ? "prose prose-lg max-w-none mb-0" : "prose prose-lg max-w-none mb-8"}
+                  itemProp="articleBody"
+                  dangerouslySetInnerHTML={{ __html: adHead }}
+                />
+                {showAd && (
+                  <>
+                    <CalabasheBanner placement="articleInline" mobile="300x250" desktop="300x250" className="my-8" />
+                    {adTail && (
+                      <section
+                        data-article-body-continued="true"
+                        className="prose prose-lg max-w-none mb-8"
+                        dangerouslySetInnerHTML={{ __html: adTail }}
+                      />
+                    )}
+                    {healthy && <CalabasheContextualCard pageSlug={article.slug} />}
+                  </>
+                )}
+              </>
+            );
+          })()}
           {(article as any).research_scope?.trim() && !(article.body || "").includes("Research Scope") && (
             <aside className="mb-8 border border-[#D9D9D9] p-4">
               <h3 className="font-ui text-xs font-bold uppercase tracking-[0.12em] text-[#5B5B5B] mb-2">Research Scope</h3>

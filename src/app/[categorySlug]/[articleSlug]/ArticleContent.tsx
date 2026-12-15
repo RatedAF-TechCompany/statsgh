@@ -1,6 +1,8 @@
 "use client";
 import { TextBlocks } from "@/components/TextBlocks";
-import { withHouseAd } from "@/lib/house-ad";
+import { CalabasheBanner } from "@/components/CalabasheBanner";
+import { CalabasheContextualCard } from "@/components/CalabasheContextualCard";
+import { CALABASHE_ADS, articleExcluded, isHealthPage, splitAfterParagraph } from "@/lib/calabashe-ads";
 
 import { heroCreditLabel, isOgCardUrl, KeyFigureTile, TreatedImg } from "@/components/SiteTile";
 import { useNavigate, Link } from "react-router-dom";
@@ -278,12 +280,35 @@ const ArticleContent = ({ article, updates = [] }: { article: any; updates?: Sto
           )}
 
           {/* Article Body */}
-          <section
-            data-article-body="true"
-            className="prose prose-lg max-w-none mb-8"
-            itemProp="articleBody"
-            dangerouslySetInnerHTML={{ __html: withHouseAd(bodyWithHighlightedNumbers) }}
-          />
+          {(() => {
+            const bodyHtml = bodyWithHighlightedNumbers;
+            const showAd = CALABASHE_ADS.enabled && !articleExcluded([article.category_slug, (article as any).section]);
+            const [adHead, adTail] = showAd ? splitAfterParagraph(bodyHtml, 3) : [bodyHtml, ""];
+            const healthy = isHealthPage([article.category_slug, (article as any).section, article.title, (article as any).tags]);
+            return (
+              <>
+                <section
+                  data-article-body="true"
+                  className={showAd ? "prose prose-lg max-w-none mb-0" : "prose prose-lg max-w-none mb-8"}
+                  itemProp="articleBody"
+                  dangerouslySetInnerHTML={{ __html: adHead }}
+                />
+                {showAd && (
+                  <>
+                    <CalabasheBanner placement="articleInline" mobile="300x250" desktop="300x250" className="my-8" />
+                    {adTail && (
+                      <section
+                        data-article-body-continued="true"
+                        className="prose prose-lg max-w-none mb-8"
+                        dangerouslySetInnerHTML={{ __html: adTail }}
+                      />
+                    )}
+                    {healthy && <CalabasheContextualCard pageSlug={article.slug} />}
+                  </>
+                )}
+              </>
+            );
+          })()}
           <HowThisWasMade authorName={article.author_name} isResearch={article.category_slug === "data-and-research" || ["research", "data"].includes(article.section) || ["research", "data"].includes(article.category_slug)} />
           <ArticleShareRow title={article.title} url={`https://www.statsgh.com/${article.category_slug}/${article.slug}`} />
           {article.research_scope?.trim() && !(article.body || "").includes("Research Scope") && (
