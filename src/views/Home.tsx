@@ -1,5 +1,6 @@
 "use client";
 import HouseAd from "@/components/HouseAd";
+import CalabasheFlyerAd from "@/components/CalabasheFlyerAd";
 import { fetchHeadlineFx } from "@/lib/bogRates";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { useQuery } from "@tanstack/react-query";
@@ -193,6 +194,7 @@ const Home = ({ initialArticles, initialMostRead, initialLive }: HomeProps = {})
               {/* Right rail */}
               <div className="hidden lg:block">
                 <MostReadRail initialData={initialMostRead} />
+                <CalabasheFlyerAd />
                 <DataRail />
               </div>
             </div>
@@ -200,6 +202,7 @@ const Home = ({ initialArticles, initialMostRead, initialLive }: HomeProps = {})
             {/* Mobile: right rail content at bottom */}
             <div className="lg:hidden py-5 border-t border-[#D9D9D9]">
               <MostReadRail initialData={initialMostRead} />
+              <CalabasheFlyerAd />
               <DataRail />
             </div>
           </>
