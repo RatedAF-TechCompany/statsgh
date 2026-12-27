@@ -18,7 +18,7 @@ const CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=600";
 
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  const ip = req.headers.get("cf-connecting-ip")?.trim() || "unknown";
   if (limited(ip)) return Response.json({ error: "Rate limit exceeded: 60 requests per minute" }, { status: 429, headers: { "Retry-After": "60" } });
   const d = getDataset(slug);
   if (!d) return Response.json({ error: "Unknown dataset" }, { status: 404 });

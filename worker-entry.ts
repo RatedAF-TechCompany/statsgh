@@ -99,8 +99,35 @@ async function reportError(env: any, type: string, detail: string): Promise<void
 // statsgh.com mail is on Zoho, so Cloudflare Email Routing is NOT enabled there; the sender uses the account's
 // routing-enabled domain. Called by public.sg_send_pending_notifications() with a shared secret (Vault + Worker secret).
 const MAIL_FROM = { name: "StatsGH Alerts", email: "statsgh-alerts@ghanacrimes.com" };
+const _enc = new TextEncoder();
+async function safeEqual(a: string, b: string): Promise<boolean> {
+  if (!a || !b) return false;
+  const [da, db] = await Promise.all([
+    crypto.subtle.digest("SHA-256", _enc.encode(a)),
+    crypto.subtle.digest("SHA-256", _enc.encode(b)),
+  ]);
+  const x = new Uint8Array(da), y = new Uint8Array(db);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
+function normalizeForwardedHost(request: Request, url: URL): Request {
+  const h = request.headers;
+  if (!h.has("x-forwarded-host") && !h.has("x-host") && !h.has("x-forwarded-server") && !h.has("forwarded")) {
+    return request;
+  }
+  const clean = new Headers(h);
+  clean.set("x-forwarded-host", url.hostname);
+  clean.set("x-forwarded-proto", url.protocol.replace(/:$/, ""));
+  clean.delete("x-host");
+  clean.delete("x-forwarded-server");
+  clean.delete("forwarded");
+  return new Request(request, { headers: clean });
+}
+
 async function internalMail(request: Request, env: any): Promise<Response> {
-  if (!env.SG_MAIL_SECRET || request.headers.get("x-sg-mail") !== env.SG_MAIL_SECRET) return new Response("forbidden", { status: 403 });
+  if (!env.SG_MAIL_SECRET || !(await safeEqual(request.headers.get("x-sg-mail") || "", env.SG_MAIL_SECRET))) return new Response("forbidden", { status: 403 });
   if (!env.EMAIL) return new Response("no email binding", { status: 500 });
   try {
     const m: any = await request.json();
@@ -236,7 +263,8 @@ function isRsc(request: Request, url: URL): boolean {
 // that isolate answered 500 until the isolate recycled. Registering each render with ctx.waitUntil keeps
 // the creating request alive until Next has produced its response, even if the client disconnects.
 function runNext(request: Request, env: unknown, ctx: any): Promise<Response> {
-  const p: Promise<Response> = (handler as any).fetch(request, env, ctx);
+  const normalized = normalizeForwardedHost(request, new URL(request.url));
+  const p: Promise<Response> = (handler as any).fetch(normalized, env, ctx);
   try { ctx?.waitUntil?.(p.then(() => undefined, () => undefined)); } catch {}
   return p;
 }
