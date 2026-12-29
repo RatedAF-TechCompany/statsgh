@@ -27,7 +27,7 @@ async function main() {
       await store.start({
         slug: "test-live-preview",
         headline: "This headline has a colon: it must be rejected",
-        byline: "Abubakar Saddique",
+        byline: "Zebrilla Najib",
         bullets: ["One", "Two", "Three"],
         title: "Opening",
         body: "The test coverage has opened in Accra.",
@@ -41,7 +41,7 @@ async function main() {
     const started = await store.start({
       slug: "test-live-preview",
       headline: "StatsGH tests a hidden live coverage page",
-      byline: "Abubakar Saddique",
+      byline: "Zebrilla Najib",
       bullets: [
         "This is a hidden test page and must stay noindex",
         "The feed should accept a second entry",
@@ -67,7 +67,7 @@ async function main() {
     const pub = await store.start({
       slug: "test-live-public",
       headline: "A public test briefing is under way in Accra",
-      byline: "Abubakar Saddique",
+      byline: "Zebrilla Najib",
       bullets: ["Public test bullet one", "Public test bullet two", "Public test bullet three"],
       title: "Coverage has begun",
       body: "This public test page exists only to check the homepage banner.",

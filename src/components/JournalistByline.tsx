@@ -18,7 +18,7 @@ const dicebearUrl = (name: string) =>
 type TooltipView = ComponentType<{ journalist: BylineJournalist; avatar: string; showAvatar: boolean; avatarSize: number }>;
 
 export const JournalistByline = ({ name, showAvatar = true, avatarSize = 24 }: Props) => {
-  const display = name || "Abubakar Saddique";
+  const display = name || "Zebrilla Najib";
 
   const { data: journalist } = useQuery({
     queryKey: ["journalist-bio", display],

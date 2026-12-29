@@ -5,7 +5,7 @@ import { isCrimeStory, CRIME_CATEGORY } from "../_shared/category-resolve.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const ALLOWED_BYLINES = new Set(["Abubakar Saddique", "Zebrilla Najib", "Samuel Sackey", "Akorfa Abotsigah", "Elsie Osei", "Josie Mensah", "Kofi Amoah", "Ama Owusu"]);
+const ALLOWED_BYLINES = new Set(["Zebrilla Najib", "Hawa Kokonu"]);
 
 const cors = { ...corsHeaders, "Access-Control-Allow-Headers": `${corsHeaders["Access-Control-Allow-Headers"]}, x-publish-secret` };
 const json = (b: unknown, status = 200) =>
@@ -122,8 +122,8 @@ Deno.serve(async (req) => {
   ];
   for (const [k, col] of map) if (has(b, k)) row[col] = b[k];
   if (has(b, "body") && isStr(b.body)) row.body = formatArticleBody(b.body);
-  // Bylines (Zeb, Nov 2026): desk journalists and the Research Editor may be named; anything else is the in-house byline.
-  if (has(b, "author_name") || !isUpdate) row.author_name = isStr(b.author_name) && ALLOWED_BYLINES.has(b.author_name.trim()) ? b.author_name.trim() : "Abubakar Saddique";
+  // Bylines (Zeb, 29 Dec 2026): only Zebrilla Najib and Hawa Kokonu are valid bylines; anything else becomes Zebrilla Najib.
+  if (has(b, "author_name") || !isUpdate) row.author_name = isStr(b.author_name) && ALLOWED_BYLINES.has(b.author_name.trim()) ? b.author_name.trim() : "Zebrilla Najib";
   if (b._category_id) row.category_id = b._category_id;
   if (has(b, "body")) row.word_count = String(row.body).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 

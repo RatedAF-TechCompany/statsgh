@@ -204,7 +204,7 @@ function generateJsonLd(article: any) {
           jobTitle: bylineFor(article.author_name).role,
           url: `https://www.statsgh.com/authors/${bylineFor(article.author_name).slug}`,
         },
-    ...(isResearch(article) && bylineFor(article.author_name).slug !== RESEARCH_BYLINE.slug ? { editor: { "@type": "Person", name: "Zebrilla Najib", jobTitle: "Research Editor", url: "https://www.statsgh.com/authors/zebrilla-najib" } } : {}),
+    ...(isResearch(article) && bylineFor(article.author_name).slug !== RESEARCH_BYLINE.slug ? { editor: { "@type": "Person", name: "Zebrilla Najib", jobTitle: "Founder and Research Editor", url: "https://www.statsgh.com/authors/zebrilla-najib" } } : {}),
     publisher: {
       "@type": "NewsMediaOrganization",
       name: "StatsGH",

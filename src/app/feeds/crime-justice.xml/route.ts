@@ -1,3 +1,4 @@
+import { bylineFor } from "@/lib/authorSlugs";
 import { createReadOnlyServerClient } from "@/lib/supabase/server";
 import { crimeJusticeOrFilter } from "@/lib/sectionMapping";
 
@@ -24,7 +25,7 @@ export async function GET() {
         const url = `${BASE_URL}/${a.category_slug}/${a.slug}`;
         return `<item><title>${esc(a.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>${
           a.published_at ? `<pubDate>${new Date(a.published_at).toUTCString()}</pubDate>` : ""
-        }${a.author_name ? `<dc:creator>${esc(a.author_name)}</dc:creator>` : ""}<description>${esc(a.summary || "")}</description></item>`;
+        }${`<dc:creator>${esc(bylineFor(a.author_name).name)}</dc:creator>`}<description>${esc(a.summary || "")}</description></item>`;
       })
       .join("");
   } catch {
