@@ -2,20 +2,21 @@
   "use strict";
 
   const COLORS = {
-    blue: "#0F5499",
+    ink: "#171717",
+    blue: "#334E68",
     red: "#E3120B",
-    emerald: "#1A7F37",
-    amber: "#D97706",
-    plum: "#6D28D9",
-    teal: "#0891B2",
-    slate: "#5B5B5B",
-    softBlue: "#3B82F6",
-    alertRed: "#C8332B",
-    grid: "#ECECE8",
-    axis: "#8A8A84",
+    emerald: "#3D6B52",
+    amber: "#8C6D46",
+    plum: "#6B5B7B",
+    teal: "#4A6B7C",
+    slate: "#707070",
+    softBlue: "#9AA5B1",
+    alertRed: "#9E1B16",
+    grid: "#E8E6E1",
+    axis: "#555555",
   };
 
-  const PALETTE = [COLORS.blue, COLORS.red, COLORS.emerald, COLORS.amber, COLORS.plum, COLORS.teal, COLORS.slate];
+  const PALETTE = [COLORS.red, COLORS.ink, COLORS.blue, COLORS.slate, COLORS.emerald, COLORS.amber, COLORS.teal];
 
   function esc(s) {
     if (s === null || s === undefined) return "";
@@ -43,14 +44,14 @@
     return [
       {
         type: "text",
-        right: 14,
-        bottom: 6,
+        right: 10,
+        bottom: 4,
         z: 10,
         silent: true,
         style: {
-          text: "StatsGH Intelligence",
-          fill: "rgba(13, 13, 13, 0.22)",
-          font: "700 11px 'StatsGH Sans', 'Libre Franklin', system-ui, sans-serif",
+          text: "StatsGH",
+          fill: "rgba(23, 23, 23, 0.20)",
+          font: "600 10px 'StatsGH Sans', system-ui, sans-serif",
         },
       },
     ];
@@ -63,9 +64,12 @@
   function baseTooltip(formatter) {
     return {
       trigger: "axis",
-      backgroundColor: "#11151C",
-      borderColor: "#11151C",
-      textStyle: { color: "#FFFFFF", fontSize: 12, fontFamily: "'StatsGH Sans', system-ui, sans-serif" },
+      backgroundColor: "#FFFFFF",
+      borderColor: "#D8D6D1",
+      borderWidth: 1,
+      extraCssText: "box-shadow: none; border-radius: 0;",
+      textStyle: { color: "#171717", fontSize: 12, fontFamily: "'StatsGH Sans', system-ui, sans-serif" },
+      axisPointer: { lineStyle: { color: "#A8A59E", width: 1, type: "solid" } },
       formatter: formatter,
     };
   }
@@ -150,7 +154,7 @@
         try { this.charts.get(domId).dispose(); } catch (_) {}
       }
       const chart = window.echarts.init(el, null, { renderer: "canvas" });
-      const finalOpt = Object.assign({ animationDuration: 350, color: PALETTE }, option);
+      const finalOpt = Object.assign({ animationDuration: 220, backgroundColor: "#FFFFFF", textStyle: { fontFamily: "'StatsGH Sans', system-ui, sans-serif", color: "#555555" }, color: PALETTE }, option);
       finalOpt.graphic = (finalOpt.graphic || []).concat(watermarkGraphic());
       chart.setOption(finalOpt);
       this.charts.set(domId, chart);
@@ -180,29 +184,29 @@
     }
 
     cardHtml(cfg) {
-      const tallClass = cfg.tall ? " sgh-chart-box-tall" : "";
+      const tallClass = cfg.tall ? " ed-chart-box-tall" : "";
       const sourceLink = cfg.sourceUrl
         ? '<a href="' + esc(cfg.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cfg.source) + "</a>"
         : esc(cfg.source);
       return (
-        '<article class="sgh-card" id="' + esc(cfg.id) + '">' +
-        '  <div class="sgh-card-head">' +
-        '    <div>' +
-        '      <h3 class="sgh-card-title">' + esc(cfg.title) + "</h3>" +
-        '      <p class="sgh-card-sub">' + esc(cfg.subtitle) + "</p>" +
+        '<figure class="ed-figure" id="' + esc(cfg.id) + '">' +
+        '  <div class="ed-figure-head">' +
+        "    <div>" +
+        '      <h3 class="ed-figure-title">' + esc(cfg.title) + "</h3>" +
+        '      <p class="ed-figure-sub">' + esc(cfg.subtitle) + "</p>" +
         "    </div>" +
-        (cfg.controlsHtml ? '    <div class="sgh-controls">' + cfg.controlsHtml + "</div>" : "") +
+        (cfg.controlsHtml ? '    <div class="ed-controls">' + cfg.controlsHtml + "</div>" : "") +
         "  </div>" +
-        '  <div class="sgh-insight"><strong>What this shows:</strong> ' + esc(cfg.insight) + "</div>" +
-        '  <div class="sgh-chart-wrap"><div id="chart-' + esc(cfg.id) + '" class="sgh-chart-box' + tallClass + '"></div></div>' +
-        '  <div class="sgh-card-foot">' +
-        "    <div>Source: " + sourceLink + (cfg.licence ? " · " + esc(cfg.licence) : "") + " · Updated: " + esc(cfg.updated) + "</div>" +
-        '    <div class="sgh-card-actions">' +
-        '      <button type="button" class="sgh-action-btn" data-share="' + esc(cfg.id) + '">Share link</button>' +
-        '      <button type="button" class="sgh-action-btn" data-png="chart-' + esc(cfg.id) + '" data-file="' + esc(cfg.id) + '">Download PNG</button>' +
+        (cfg.insight ? '  <p class="ed-figure-observation">' + esc(cfg.insight) + "</p>" : "") +
+        '  <div class="ed-chart-canvas-wrap"><div id="chart-' + esc(cfg.id) + '" class="ed-chart-box' + tallClass + '" role="img" aria-label="' + esc(cfg.title + ". " + (cfg.insight || cfg.subtitle || "")) + '"></div></div>' +
+        '  <figcaption class="ed-figure-foot">' +
+        "    <div>Source: " + sourceLink + (cfg.licence ? " · " + esc(cfg.licence) : "") + " · Updated " + esc(cfg.updated) + "</div>" +
+        '    <div class="ed-figure-actions">' +
+        '      <button type="button" class="ed-text-action" data-share="' + esc(cfg.id) + '">Share link</button>' +
+        '      <button type="button" class="ed-text-action" data-png="chart-' + esc(cfg.id) + '" data-file="' + esc(cfg.id) + '">Download PNG</button>' +
         "    </div>" +
-        "  </div>" +
-        "</article>"
+        "  </figcaption>" +
+        "</figure>"
       );
     }
 
@@ -277,17 +281,17 @@
 
       wrap.innerHTML =
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px 8px;">' +
-        '  <div class="sgh-controls">' +
-        '    <input type="search" class="sgh-input" placeholder="' + esc(options.searchPlaceholder || "Search table…") + '" data-table-search />' +
+        '  <div class="ed-controls">' +
+        '    <input type="search" class="ed-input" placeholder="' + esc(options.searchPlaceholder || "Search table…") + '" data-table-search />' +
         (filterOptions.length
-          ? '<select class="sgh-select" data-table-filter>' +
+          ? '<select class="ed-select" data-table-filter>' +
             filterOptions.map((o) => '<option value="' + esc(o) + '">' + esc(options.filterLabel ? options.filterLabel + ": " + o : o) + "</option>").join("") +
             "</select>"
           : "") +
         "  </div>" +
         '  <div style="font-size:12px;color:#6B7280;" data-table-count></div>' +
         "</div>" +
-        '<div class="sgh-table-wrap"><table class="sgh-table"><thead><tr>' +
+        '<div class="ed-table-scroll-hint">Scroll horizontally to view all columns</div><div class="ed-table-wrap"><table class="ed-table"><thead><tr>' +
         columns
           .map(
             (c) =>
@@ -358,77 +362,67 @@
     }
 
     renderShell(meta) {
-      const masthead = this.standalone
-        ? '<header class="sgh-masthead"><div class="sgh-masthead-inner">' +
-          '  <a class="sgh-brand" href="https://www.statsgh.com" target="_blank" rel="noopener noreferrer">' +
-          '    <img src="' + esc(this.logoUrl) + '" alt="StatsGH" />' +
-          '    <span class="sgh-brand-badge">Intelligence</span>' +
-          "  </a>" +
-          '  <div class="sgh-masthead-right">' +
-          '    <span class="sgh-masthead-updated">Updated ' + esc(meta.generated_at_london) + "</span>" +
-          '    <button type="button" class="sgh-cta-btn" data-open-gate>Get the full data (coming soon)</button>' +
-          "  </div>" +
-          "</div></header>"
-        : "";
+      const stamp = document.getElementById("ed-updated-stamp");
+      if (stamp && meta.generated_at_london) {
+        stamp.textContent = "Latest verified data · Updated " + meta.generated_at_london;
+      }
 
-      const kpisHtml = meta.hero_kpis
+      const leadKpi = meta.hero_kpis.find((k) => k.id === "cpi") || meta.hero_kpis[0];
+      const sideKpis = meta.hero_kpis.filter((k) => k.id !== leadKpi.id);
+
+      const indicatorRows = sideKpis
         .map(
           (k) =>
-            '<button type="button" class="sgh-kpi-card" data-jump-tab="' + esc(k.tab) + '">' +
-            '  <div class="sgh-kpi-label">' + esc(k.label) + "</div>" +
-            '  <div class="sgh-kpi-val">' + esc(k.value) + "</div>" +
-            '  <div class="sgh-kpi-sub">' + esc(k.sub) + "</div>" +
-            "</button>"
+            '<li class="ed-indicator-row">' +
+            '  <button type="button" class="ed-indicator-btn" data-jump-tab="' + esc(k.tab) + '" title="View ' + esc(k.label) + ' series">' +
+            '    <span class="ed-ind-name">' + esc(k.label) + "</span>" +
+            '    <span class="ed-ind-val">' + esc(k.value) + "</span>" +
+            '    <span class="ed-ind-meta"><span>' + esc(k.sub) + "</span><span>Source: " + esc(k.source) + "</span></span>" +
+            "  </button>" +
+            "</li>"
         )
         .join("");
 
-      const tabsHtml = meta.domains
+      const tabs = meta.domains
         .map(
           (d) =>
-            '<button type="button" class="sgh-tab-btn" role="tab" data-tab="' +
-            esc(d.id) +
-            '" aria-selected="' +
-            (d.id === this.activeTab ? "true" : "false") +
-            '">' +
+            '<button type="button" class="ed-tab-btn" role="tab" id="tab-' + esc(d.id) + '" data-tab="' + esc(d.id) + '" aria-selected="' + (d.id === this.activeTab ? "true" : "false") + '">' +
             esc(d.label) +
             "</button>"
         )
         .join("");
 
-      const footer = this.standalone
-        ? '<footer class="sgh-footer"><div class="sgh-footer-inner">' +
-          "  <div><strong>StatsGH Intelligence</strong> · Independent Ghana Economic &amp; Public Data Terminal · All figures in GHS unless stated.</div>" +
-          "  <div>Times reported in Europe/London (GMT) / Africa/Accra (GMT) · Built from verified official and open datasets.</div>" +
-          "</div></footer>"
-        : "";
-
       this.root.innerHTML =
-        masthead +
-        '<section class="sgh-hero"><div class="sgh-hero-inner">' +
-        '  <div class="sgh-hero-top">' +
-        "    <div>" +
-        '      <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>StatsGH Intelligence · Ghana Data Terminal</div>' +
-        "      <h1>Ghana&#8217;s economy, prices and public spending &#8212; in numbers.</h1>" +
-        '      <p class="sgh-hero-sub">Seven verified Ghanaian datasets &#8212; spanning macro markets, GHANEPS public procurement, 44-market food prices, GSS building costs, NHIS tariffs, housing asking prices and listed company filings &#8212; brought together in one interactive workspace.</p>' +
-        "    </div>" +
-        '    <div class="sgh-hero-meta">' +
-        "      <span>Last refreshed: " + esc(meta.generated_at_london) + "</span>" +
-        '      <button type="button" class="sgh-cta-btn sgh-cta-btn-outline" data-open-gate>Get the full data: sign up (coming soon)</button>' +
+        '<section class="ed-lead-section" aria-label="Headline economic indicators">' +
+        '  <div class="ed-container">' +
+        '    <div class="ed-lead-grid">' +
+        '      <div class="ed-lead-main">' +
+        '        <div class="ed-red-accent-rule" aria-hidden="true"></div>' +
+        '        <div class="ed-kicker">THE BIG PICTURE</div>' +
+        '        <div class="ed-big-number">' + esc(leadKpi.value) + "</div>" +
+        '        <h2 class="ed-lead-label">' + esc(leadKpi.label) + "</h2>" +
+        '        <p class="ed-lead-explain">Consumer price inflation in Ghana eased from its late-2022 peak above 50% to ' + esc(leadKpi.value) + ' year-on-year in November 2026, reshaping interest-rate expectations across Treasury bills and the cedi.</p>' +
+        '        <p class="ed-lead-source">Source: ' + esc(leadKpi.source) + " | Reference period: November 2026</p>" +
+        "      </div>" +
+        '      <div class="ed-lead-side">' +
+        '        <div class="ed-kicker">KEY INDICATORS</div>' +
+        '        <ul class="ed-indicator-list">' + indicatorRows + "</ul>" +
+        "      </div>" +
         "    </div>" +
         "  </div>" +
-        '  <div class="sgh-kpi-grid">' + kpisHtml + "</div>" +
-        "</div></section>" +
-        '<nav class="sgh-tabs-bar" aria-label="Dashboard topics"><div class="sgh-tabs-inner" role="tablist">' + tabsHtml + "</div></nav>" +
-        '<main class="sgh-main" id="sgh-tab-content"></main>' +
-        footer +
+        "</section>" +
+        '<nav class="ed-tabs-bar" aria-label="Dataset sections" role="tablist">' +
+        '  <div class="ed-tabs-inner">' + tabs + "</div>" +
+        "</nav>" +
+        '<div id="sgh-tab-content" class="ed-tab-content" role="tabpanel" aria-live="polite"></div>' +
         '<div id="sgh-gate-modal" class="sgh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sgh-modal-title">' +
         '  <div class="sgh-modal">' +
-        '    <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Full dataset access</div>' +
-        '    <h3 id="sgh-modal-title">Get the full data: sign up (coming soon)</h3>' +
-        "    <p>Headline figures and interactive charts on StatsGH Intelligence are free to explore and download as PNGs. Full underlying CSV and Excel workbooks &#8212; including the 8,959 GHANEPS awards, 44-market World Bank food estimates, 551 NHIS medicines and GSE company filings &#8212; will be available to registered readers via email sign-up shortly.</p>" +
-        '    <p style="font-size:12px;color:#6B7280;">Email registration is currently being deployed on statsgh.com. Check back soon or follow @StatsGH for launch alerts.</p>' +
-        '    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">' +
-        '      <button type="button" class="sgh-cta-btn" id="sgh-modal-close">Close</button>' +
+        '    <div class="ed-kicker ed-kicker-red">STATSGH INTELLIGENCE</div>' +
+        '    <h3 id="sgh-modal-title">Full dataset access</h3>' +
+        "    <p>Underlying CSV and Excel files for all eight domains—including source documentation and quality-assurance flags—will be available through free email registration.</p>" +
+        '    <p style="font-size:13px;color:#707070;">Registration is being prepared for statsgh.com. Public charts and summary tables remain freely accessible.</p>' +
+        '    <div style="display:flex;justify-content:flex-end;margin-top:20px;">' +
+        '      <button type="button" class="ed-btn-quiet" id="sgh-modal-close">Close</button>' +
         "    </div>" +
         "  </div>" +
         "</div>";
@@ -439,7 +433,7 @@
       this.root.querySelectorAll("[data-jump-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           this.switchTab(btn.getAttribute("data-jump-tab"), true);
-          const nav = this.root.querySelector(".sgh-tabs-bar");
+          const nav = this.root.querySelector(".ed-tabs-bar");
           if (nav) nav.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
@@ -454,6 +448,9 @@
           if (e.target === backdrop) closeGateModal();
         });
       }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeGateModal();
+      });
     }
 
     async switchTab(tabId, updateHash) {
@@ -463,10 +460,13 @@
         btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === tabId ? "true" : "false");
       });
       if (updateHash) {
-        try { history.replaceState(null, "", "#" + tabId); } catch (_) {}
+        try {
+          window.history.replaceState(null, "", "#" + tabId);
+        } catch (_) {}
       }
       const main = document.getElementById("sgh-tab-content");
-      main.innerHTML = '<div style="padding:48px 0;text-align:center;color:#6B7280;">Loading dataset…</div>';
+      main.innerHTML =
+        '<div class="ed-skeleton-lead" aria-busy="true"><div class="ed-skeleton-rule"></div><p class="ed-skeleton-note">Loading verified figures…</p></div>';
 
       try {
         if (tabId === "markets") await this.renderMarkets(main);
@@ -481,12 +481,12 @@
         if (tabId !== "methods") {
           main.insertAdjacentHTML(
             "beforeend",
-            '<div class="sgh-gate-banner">' +
+            '<div class="ed-access-note">' +
             "  <div>" +
-            "    <h3>Need the underlying spreadsheets and granular records?</h3>" +
-            "    <p>Charts on this dashboard use verified aggregated series. Full dataset downloads (CSV &amp; XLSX) with source documentation and QA flags are reserved for registered StatsGH Intelligence members.</p>" +
+            '    <div class="ed-kicker">UNDERLYING DATA</div>' +
+            "    <p>Charts display verified aggregated series. Complete CSV and Excel downloads with source documentation and quality flags will open to registered readers.</p>" +
             "  </div>" +
-            '  <button type="button" class="sgh-cta-btn sgh-cta-btn-outline" data-open-gate>Get the full data: sign up (coming soon)</button>' +
+            '  <button type="button" class="ed-btn-quiet" data-open-gate>Full dataset access (coming soon)</button>' +
             "</div>"
           );
         }
@@ -497,7 +497,15 @@
           this.pendingAnchor = null;
         }
       } catch (err) {
-        main.innerHTML = '<div class="sgh-callout sgh-callout-red">Could not load this section: ' + esc(err.message) + "</div>";
+        main.innerHTML =
+          '<div class="ed-inline-error" role="alert">' +
+          "  <p>This data section could not be loaded (" + esc(err.message) + ").</p>" +
+          '  <button type="button" class="ed-btn-quiet" data-retry-tab="' + esc(tabId) + '">Retry</button>' +
+          "</div>";
+        const retryBtn = main.querySelector("[data-retry-tab]");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => this.switchTab(tabId, false));
+        }
       }
     }
 
@@ -512,29 +520,27 @@
           const labelMap = { cocoa: "Cocoa", oil_brent: "Brent Crude", oil_wti: "WTI Crude", gold: "Gold" };
           const unitMap = { per_tonne: "USD / tonne", per_barrel: "USD / barrel", per_oz: "USD / oz" };
           return (
-            '<div class="sgh-mini-kpi">' +
-            '  <div class="sgh-mini-kpi-label">' + esc(labelMap[c.commodity] || c.commodity) + "</div>" +
-            '  <div class="sgh-mini-kpi-val">USD ' + fmtNum(c.price, 2) + "</div>" +
-            '  <div class="sgh-mini-kpi-note">' + esc(unitMap[c.unit] || c.unit) + " · " + esc((c.fetched_at || "").slice(0, 10)) + "</div>" +
+            '<div class="ed-summary-item">' +
+            '  <div class="ed-summary-label">' + esc(labelMap[c.commodity] || c.commodity) + "</div>" +
+            '  <div class="ed-summary-val">USD ' + fmtNum(c.price, 2) + "</div>" +
+            '  <div class="ed-summary-note">' + esc(unitMap[c.unit] || c.unit) + " · " + esc((c.fetched_at || "").slice(0, 10)) + "</div>" +
             "</div>"
           );
         })
         .join("");
 
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Macroeconomy &amp; financial markets</div>' +
-        '  <h2 class="sgh-section-title">Markets, money &amp; macroeconomy</h2>' +
-        '  <p class="sgh-section-desc">Inflation, Bank of Ghana interest rates, interbank exchange rates, Ghana Stock Exchange indices and key export commodities.</p>' +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Macroeconomy &amp; financial markets</div>' +
+        '  <h2 class="ed-section-title">Markets, money &amp; macroeconomy</h2>' +
+        '  <p class="ed-section-desc">Inflation, Bank of Ghana interest rates, interbank exchange rates, Ghana Stock Exchange indices and key export commodities.</p>' +
         "</div></div>" +
-        '<div class="sgh-mini-kpis">' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Headline CPI</div><div class="sgh-mini-kpi-val">' + fmtPct(k.latest_cpi_pct, 1) + '</div><div class="sgh-mini-kpi-note">YoY · ' + esc(k.latest_cpi_month) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">BoG Policy Rate</div><div class="sgh-mini-kpi-val">' + fmtPct(k.policy_rate_pct, 1) + '</div><div class="sgh-mini-kpi-note">Effective ' + esc(k.policy_rate_date) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">91-Day T-Bill</div><div class="sgh-mini-kpi-val">' + fmtPct(k.tbill_91_pct, 2) + '</div><div class="sgh-mini-kpi-note">End-' + esc(k.tbill_month) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">USD / GHS</div><div class="sgh-mini-kpi-val">' + fmtGhs(k.latest_usd_ghs, 2) + '</div><div class="sgh-mini-kpi-note">GBP ' + fmtNum(k.latest_gbp_ghs, 2) + " · EUR " + fmtNum(k.latest_eur_ghs, 2) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">GSE Composite</div><div class="sgh-mini-kpi-val">' + fmtNum(k.gse_ci, 1) + '</div><div class="sgh-mini-kpi-note">As of ' + esc(k.gse_date) + "</div></div>" +
+        '<div class="ed-summary-strip">' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">BoG policy rate</div><div class="ed-summary-val">' + fmtPct(k.policy_rate_pct, 1) + '</div><div class="ed-summary-note">Effective ' + esc(k.policy_rate_date) + "</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">91-day Treasury bill</div><div class="ed-summary-val">' + fmtPct(k.tbill_91_pct, 2) + '</div><div class="ed-summary-note">End-' + esc(k.tbill_month) + "</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">GBP / EUR interbank</div><div class="ed-summary-val">GHS ' + fmtNum(k.latest_gbp_ghs, 2) + '</div><div class="ed-summary-note">GBP · EUR GHS ' + fmtNum(k.latest_eur_ghs, 2) + "</div></div>" +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "markets-cpi",
           title: "Ghana headline inflation (CPI)",
@@ -544,10 +550,10 @@
           sourceUrl: "https://statsghana.gov.gh/",
           updated: "1 Jan 2027",
           controlsHtml:
-            '<div class="sgh-pill-group" data-cpi-range>' +
-            '  <button type="button" class="sgh-pill active" data-val="all">2015–26</button>' +
-            '  <button type="button" class="sgh-pill" data-val="2020">2020–26</button>' +
-            '  <button type="button" class="sgh-pill" data-val="2023">2023–26</button>' +
+            '<div class="ed-seg-group" data-cpi-range>' +
+            '  <button type="button" class="ed-seg-btn active" data-val="all">2015–26</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="2020">2020–26</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="2023">2023–26</button>' +
             "</div>",
         }) +
         this.cardHtml({
@@ -560,7 +566,7 @@
           updated: "1 Jan 2027",
         }) +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "markets-fx",
           title: "Cedi daily interbank exchange rate",
@@ -570,10 +576,10 @@
           sourceUrl: "https://www.bog.gov.gh/treasury-and-the-markets/daily-interbank-fx-rates/",
           updated: "1 Jan 2027",
           controlsHtml:
-            '<div class="sgh-pill-group" data-fx-pair>' +
-            '  <button type="button" class="sgh-pill active" data-val="USDGHS">USD/GHS</button>' +
-            '  <button type="button" class="sgh-pill" data-val="GBPGHS">GBP/GHS</button>' +
-            '  <button type="button" class="sgh-pill" data-val="EURGHS">EUR/GHS</button>' +
+            '<div class="ed-seg-group" data-fx-pair>' +
+            '  <button type="button" class="ed-seg-btn active" data-val="USDGHS">USD/GHS</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="GBPGHS">GBP/GHS</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="EURGHS">EUR/GHS</button>' +
             "</div>",
         }) +
         this.cardHtml({
@@ -596,17 +602,17 @@
           sourceUrl: "https://statsghana.gov.gh/",
           updated: "1 Jan 2027",
           controlsHtml:
-            '<div class="sgh-pill-group" data-macro-toggle>' +
-            '  <button type="button" class="sgh-pill active" data-val="gdp">Quarterly GDP Growth (%)</button>' +
-            '  <button type="button" class="sgh-pill" data-val="debt">IMF Public Debt (% of GDP)</button>' +
+            '<div class="ed-seg-group" data-macro-toggle>' +
+            '  <button type="button" class="ed-seg-btn active" data-val="gdp">Quarterly GDP Growth (%)</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="debt">IMF Public Debt (% of GDP)</button>' +
             "</div>",
         }) +
         "</div>" +
-        '<div class="sgh-mini-kpis">' + commStrip + "</div>" +
-        '<article class="sgh-card" id="markets-gse-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Ghana Stock Exchange — latest equities snapshot</h3><p class="sgh-card-sub">39 listed equities as of ' + esc(k.gse_date) + " · Click any column header to sort</p></div></div>" +
+        '<div class="ed-summary-strip">' + commStrip + "</div>" +
+        '<article class="ed-figure" id="markets-gse-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">Ghana Stock Exchange — latest equities snapshot</h3><p class="ed-figure-sub">39 listed equities as of ' + esc(k.gse_date) + " · Click any column header to sort</p></div></div>" +
         '  <div id="gse-stocks-table-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: Ghana Stock Exchange via StatsGH database · Prices in GHS</div><div>Updated: 1 Jan 2027</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: Ghana Stock Exchange via StatsGH database · Prices in GHS</div><div>Updated: 1 Jan 2027</div></div>' +
         "</article>";
 
       const drawCpi = (range) => {
@@ -627,7 +633,6 @@
               smooth: 0.15,
               showSymbol: false,
               lineStyle: { width: 2.5, color: COLORS.red },
-              areaStyle: { color: "rgba(227, 18, 11, 0.08)" },
             },
           ],
         });
@@ -684,7 +689,6 @@
               data: vals,
               showSymbol: false,
               lineStyle: { width: 2.5, color: COLORS.blue },
-              areaStyle: { color: "rgba(15, 84, 153, 0.09)" },
             },
           ],
         });
@@ -708,7 +712,7 @@
           { type: "value", name: "GSE-FSI", splitLine: { show: false } },
         ],
         series: [
-          { name: "GSE Composite (GSE-CI)", type: "line", yAxisIndex: 0, data: d.gse_index_monthly.map((r) => r.gse_ci), showSymbol: false, lineStyle: { width: 2.5, color: COLORS.emerald }, areaStyle: { color: "rgba(26, 127, 55, 0.08)" } },
+          { name: "GSE Composite (GSE-CI)", type: "line", yAxisIndex: 0, data: d.gse_index_monthly.map((r) => r.gse_ci), showSymbol: false, lineStyle: { width: 2.5, color: COLORS.emerald } },
           { name: "Financial Stock (GSE-FSI)", type: "line", yAxisIndex: 1, data: d.gse_index_monthly.map((r) => r.gse_fsi), showSymbol: false, lineStyle: { width: 2, color: COLORS.blue } },
         ],
       });
@@ -779,8 +783,8 @@
             num: true,
             render: (v) => {
               if (v === null || v === undefined) return "—";
-              const cls = v > 0 ? "sgh-badge-green" : v < 0 ? "sgh-badge-red" : "sgh-badge-gray";
-              return '<span class="sgh-badge ' + cls + '">' + (v > 0 ? "+" : "") + fmtPct(v, 1) + "</span>";
+              const cls = v > 0 ? "ed-delta-pos" : v < 0 ? "ed-delta-neg" : "ed-delta-flat";
+              return '<span class="' + cls + '">' + (v > 0 ? "+" : "") + fmtPct(v, 1) + "</span>";
             },
           },
           { key: "year_high", label: "52w High", num: true, render: (v) => fmtNum(v, 2) },
@@ -799,22 +803,22 @@
       const d = await this.fetchJson("procurement.json");
       const k = d.kpis;
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Public procurement intelligence</div>' +
-        '  <h2 class="sgh-section-title">Ghana public procurement (GHANEPS, 2019–2026)</h2>' +
-        '  <p class="sgh-section-desc">Analysis of ' + fmtNum(k.tenders) + " tenders and " + fmtNum(k.awards) + " contract awards published through the Open Contracting Data Standard snapshot (Aug 2019 – Jun 2026).</p>" +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Public procurement intelligence</div>' +
+        '  <h2 class="ed-section-title">Ghana public procurement (GHANEPS, 2019–2026)</h2>' +
+        '  <p class="ed-section-desc">Analysis of ' + fmtNum(k.tenders) + " tenders and " + fmtNum(k.awards) + " contract awards published through the Open Contracting Data Standard snapshot (Aug 2019 – Jun 2026).</p>" +
         "</div></div>" +
-        '<div class="sgh-callout sgh-callout-red">' +
+        '<div class="ed-note ed-note-red">' +
         "  <div><strong>Data-quality warning:</strong> " + fmtNum(k.awards_under_100) + " of " + fmtNum(k.awards) + " recorded awards (" + fmtPct(k.awards_under_100_pct, 1) + ") carry positive values below GHS 100 (possibly unit prices), 175 awards are zero, and 26 awards are at least 3× their tender value (including one six-unit classroom block recorded at GHS 160.3M against a GHS 969.5K tender). <strong>Raw GHS totals are therefore withheld from this dashboard</strong>; charts focus on counts, value bands, method mix and bidder competition.</div>" +
         "</div>" +
-        '<div class="sgh-mini-kpis">' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Tenders Published</div><div class="sgh-mini-kpi-val">' + fmtNum(k.tenders) + '</div><div class="sgh-mini-kpi-note">Aug 2019 – Jun 2026</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Award Records</div><div class="sgh-mini-kpi-val">' + fmtNum(k.awards) + '</div><div class="sgh-mini-kpi-note">' + fmtNum(k.buyers) + " buyers · " + fmtNum(k.suppliers) + " suppliers</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Awards &lt; GHS 100</div><div class="sgh-mini-kpi-val" style="color:#E3120B;">' + fmtPct(k.awards_under_100_pct, 1) + '</div><div class="sgh-mini-kpi-note">' + fmtNum(k.awards_under_100) + " records flagged suspect</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Median Recorded Award</div><div class="sgh-mini-kpi-val">GHS 32.53</div><div class="sgh-mini-kpi-note">All awards (GHS ' + fmtNum(k.median_award_ghs, 2) + " positive)</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Single-Bidder Share</div><div class="sgh-mini-kpi-val">' + fmtPct(k.single_bidder_pct, 1) + '</div><div class="sgh-mini-kpi-note">' + fmtNum(k.single_bidder_tenders) + " of " + fmtNum(k.tenders_with_bidders) + " with bidder count</div></div>" +
+        '<div class="ed-summary-strip">' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Tenders Published</div><div class="ed-summary-val">' + fmtNum(k.tenders) + '</div><div class="ed-summary-note">Aug 2019 – Jun 2026</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Award Records</div><div class="ed-summary-val">' + fmtNum(k.awards) + '</div><div class="ed-summary-note">' + fmtNum(k.buyers) + " buyers · " + fmtNum(k.suppliers) + " suppliers</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Awards &lt; GHS 100</div><div class="ed-summary-val" style="color:#E3120B;">' + fmtPct(k.awards_under_100_pct, 1) + '</div><div class="ed-summary-note">' + fmtNum(k.awards_under_100) + " records flagged suspect</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Median Recorded Award</div><div class="ed-summary-val">GHS 32.53</div><div class="ed-summary-note">All awards (GHS ' + fmtNum(k.median_award_ghs, 2) + " positive)</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Single-Bidder Share</div><div class="ed-summary-val">' + fmtPct(k.single_bidder_pct, 1) + '</div><div class="ed-summary-note">' + fmtNum(k.single_bidder_tenders) + " of " + fmtNum(k.tenders_with_bidders) + " with bidder count</div></div>" +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "proc-value-dist",
           title: "Recorded award value distribution",
@@ -834,7 +838,7 @@
           updated: "31 Dec 2026",
         }) +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "proc-methods",
           title: "Procurement method mix",
@@ -854,16 +858,16 @@
           updated: "31 Dec 2026",
         }) +
         "</div>" +
-        '<div class="sgh-grid-2">' +
-        '<article class="sgh-card" id="proc-buyers-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Top 30 procuring entities by award count</h3><p class="sgh-card-sub">Ranked by award records (not GHS total) · Nsawam Govt Hospital accounts for over half of awards</p></div></div>' +
+        '<div class="ed-chart-grid">' +
+        '<article class="ed-figure" id="proc-buyers-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">Top 30 procuring entities by award count</h3><p class="ed-figure-sub">Ranked by award records (not GHS total) · Nsawam Govt Hospital accounts for over half of awards</p></div></div>' +
         '  <div id="proc-buyers-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: OCP / GHANEPS · Exact published entity names</div><div>Updated: 31 Dec 2026</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: OCP / GHANEPS · Exact published entity names</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>" +
-        '<article class="sgh-card" id="proc-suppliers-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Top 30 suppliers by award count</h3><p class="sgh-card-sub">Ranked by award records (raw GHS totals withheld due to unit-price anomalies)</p></div></div>' +
+        '<article class="ed-figure" id="proc-suppliers-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">Top 30 suppliers by award count</h3><p class="ed-figure-sub">Ranked by award records (raw GHS totals withheld due to unit-price anomalies)</p></div></div>' +
         '  <div id="proc-suppliers-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: OCP / GHANEPS · Exact published supplier names</div><div>Updated: 31 Dec 2026</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: OCP / GHANEPS · Exact published supplier names</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>" +
         "</div>";
 
@@ -943,7 +947,7 @@
             key: "under_100_awards",
             label: "< GHS 100",
             num: true,
-            render: (v) => (v > 0 ? '<span class="sgh-badge sgh-badge-red">' + fmtNum(v) + "</span>" : "0"),
+            render: (v) => (v > 0 ? '<span class="ed-delta-neg">' + fmtNum(v) + "</span>" : "0"),
           },
         ],
         d.top_buyers,
@@ -973,23 +977,23 @@
       const mofaOpts = d.mofa_2025_commodities.map((c) => '<option value="' + esc(c) + '">' + esc(c) + "</option>").join("");
 
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Food &amp; market price intelligence</div>' +
-        '  <h2 class="sgh-section-title">Ghana food prices (44 markets, 2007–2026)</h2>' +
-        '  <p class="sgh-section-desc">Long-run World Bank model-based market estimates (2007–Dec 2026) paired separately with observed MoFA SRID retail and wholesale prices (Apr–Oct 2025).</p>' +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Food &amp; market price intelligence</div>' +
+        '  <h2 class="ed-section-title">Ghana food prices (44 markets, 2007–2026)</h2>' +
+        '  <p class="ed-section-desc">Long-run World Bank model-based market estimates (2007–Dec 2026) paired separately with observed MoFA SRID retail and wholesale prices (Apr–Oct 2025).</p>' +
         "</div>" +
-        '<div class="sgh-controls"><label style="font-size:12px;font-weight:600;color:#4A4A4A;">Commodity:</label><select id="food-comm-select" class="sgh-select">' + commOpts + "</select></div>" +
+        '<div class="ed-controls"><label style="font-size:12px;font-weight:600;color:#4A4A4A;">Commodity:</label><select id="food-comm-select" class="ed-select">' + commOpts + "</select></div>" +
         "</div>" +
-        '<div class="sgh-callout">' +
+        '<div class="ed-note">' +
         "  <div><strong>Method note:</strong> World Bank 2026 figures are model-based estimates; underlying market surveys end in <strong>May 2026</strong>, December 2026 is incomplete, and all 480 low-confidence estimates (trust score &lt; 6) concern <strong>tomatoes</strong>. Source &#8220;Market Average&#8221; rows are excluded because they duplicate Accra.</div>" +
         "</div>" +
-        '<div class="sgh-mini-kpis">' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Markets Covered</div><div class="sgh-mini-kpi-val">' + k.markets + '</div><div class="sgh-mini-kpi-note">Across ' + k.regions + " regions (excl. Market Avg)</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Maize (Nov 2026 Mean)</div><div class="sgh-mini-kpi-val">' + fmtGhs(k.maize_nov26_avg_ghs, 0) + '</div><div class="sgh-mini-kpi-note">100 kg · unweighted 44-market mean</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Accra vs Tamale Maize</div><div class="sgh-mini-kpi-val">' + fmtGhs(k.maize_accra_nov26_ghs, 0) + ' vs ' + fmtGhs(k.maize_tamale_nov26_ghs, 0) + '</div><div class="sgh-mini-kpi-note">Nov 2026 100 kg · 77% Accra premium</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">MoFA 2025 Observed</div><div class="sgh-mini-kpi-val">' + fmtNum(k.mofa_2025_rows) + '</div><div class="sgh-mini-kpi-note">Retail &amp; wholesale records (Apr–Oct 2025)</div></div>' +
+        '<div class="ed-summary-strip">' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Markets Covered</div><div class="ed-summary-val">' + k.markets + '</div><div class="ed-summary-note">Across ' + k.regions + " regions (excl. Market Avg)</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Maize (Nov 2026 Mean)</div><div class="ed-summary-val">' + fmtGhs(k.maize_nov26_avg_ghs, 0) + '</div><div class="ed-summary-note">100 kg · unweighted 44-market mean</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Accra vs Tamale Maize</div><div class="ed-summary-val">' + fmtGhs(k.maize_accra_nov26_ghs, 0) + ' vs ' + fmtGhs(k.maize_tamale_nov26_ghs, 0) + '</div><div class="ed-summary-note">Nov 2026 100 kg · 77% Accra premium</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">MoFA 2025 Observed</div><div class="ed-summary-val">' + fmtNum(k.mofa_2025_rows) + '</div><div class="ed-summary-note">Retail &amp; wholesale records (Apr–Oct 2025)</div></div>' +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "food-longrun",
           title: "20-year price trajectory (2007–2026)",
@@ -1010,7 +1014,7 @@
           updated: "31 Dec 2026",
         }) +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "food-regional",
           title: "Regional price gap (November 2026)",
@@ -1027,13 +1031,13 @@
           insight: "Direct MoFA market surveys show the persistent retail-over-wholesale margin across Ghana's main staple crops.",
           source: "Ministry of Food & Agriculture (MoFA SRID 2025)",
           updated: "31 Dec 2026",
-          controlsHtml: '<select id="mofa-comm-select" class="sgh-select">' + mofaOpts + "</select>",
+          controlsHtml: '<select id="mofa-comm-select" class="ed-select">' + mofaOpts + "</select>",
         }) +
         "</div>" +
-        '<article class="sgh-card" id="food-markets-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">44-market price explorer (November 2026 estimates)</h3><p class="sgh-card-sub">Model-based closing estimates in GHS for staple commodities across all 44 markets · Filter by region or search</p></div></div>' +
+        '<article class="ed-figure" id="food-markets-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">44-market price explorer (November 2026 estimates)</h3><p class="ed-figure-sub">Model-based closing estimates in GHS for staple commodities across all 44 markets · Filter by region or search</p></div></div>' +
         '  <div id="food-markets-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: World Bank RTFP (Nov 2026, post-May 2026 survey cutoff) · Tomatoes carry low confidence (trust score &lt; 6)</div><div>Updated: 31 Dec 2026</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: World Bank RTFP (Nov 2026, post-May 2026 survey cutoff) · Tomatoes carry low confidence (trust score &lt; 6)</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>";
 
       const updateFoodCharts = (comm) => {
@@ -1044,7 +1048,7 @@
           tooltip: baseTooltip((params) => "<strong>" + params[0].axisValue + "</strong><br/>" + comm + " (" + metaC.unit + "): <strong>" + fmtGhs(params[0].value, 2) + "</strong>"),
           xAxis: { type: "category", data: d.wb_years, axisLabel: { fontSize: 11 } },
           yAxis: { type: "value", name: "GHS", splitLine: { lineStyle: { color: COLORS.grid } } },
-          series: [{ name: comm, type: "line", data: annual, smooth: 0.15, lineStyle: { width: 2.5, color: COLORS.blue }, areaStyle: { color: "rgba(15, 84, 153, 0.09)" } }],
+          series: [{ name: comm, type: "line", data: annual, smooth: 0.15, lineStyle: { width: 2.5, color: COLORS.blue } }],
         });
 
         const m26 = d.wb_2026_monthly[comm] || [];
@@ -1162,21 +1166,21 @@
       const sgOpts = Object.keys(d.subgroups_index_series).map((s) => '<option value="' + esc(s) + '">' + esc(s) + "</option>").join("");
 
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Construction &amp; infrastructure costs</div>' +
-        '  <h2 class="sgh-section-title">Prime building cost index (GSS PBCI, 2023–2026)</h2>' +
-        '  <p class="sgh-section-desc">Official Ghana Statistical Service index tracking 23 categories of building materials, labour and plant/equipment (2023 = 100).</p>' +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Construction &amp; infrastructure costs</div>' +
+        '  <h2 class="ed-section-title">Prime building cost index (GSS PBCI, 2023–2026)</h2>' +
+        '  <p class="ed-section-desc">Official Ghana Statistical Service index tracking 23 categories of building materials, labour and plant/equipment (2023 = 100).</p>' +
         "</div></div>" +
         '<div class="sgh-callout sgh-callout-blue">' +
         "  <div><strong>Revision note:</strong> Uses the latest November 2026 GSS release. Between the September and November 2026 releases, GSS revised <strong>220</strong> sub-group values for 2026 without changing the headline combined index.</div>" +
         "</div>" +
-        '<div class="sgh-mini-kpis">' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Combined PBCI</div><div class="sgh-mini-kpi-val">' + fmtNum(k.combined_index, 2) + '</div><div class="sgh-mini-kpi-note">' + esc(k.latest_month) + " (2023 = 100)</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Year-on-Year Change</div><div class="sgh-mini-kpi-val">' + fmtPct(k.combined_yoy, 2) + '</div><div class="sgh-mini-kpi-note">MoM: ' + fmtPct(k.combined_mom, 2) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Fastest-Rising Sub-Group</div><div class="sgh-mini-kpi-val">' + fmtPct(k.highest_yoy_pct, 1) + '</div><div class="sgh-mini-kpi-note">' + esc(k.highest_yoy_subgroup) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Sub-Groups Tracked</div><div class="sgh-mini-kpi-val">' + k.subgroups_count + '</div><div class="sgh-mini-kpi-note">220 values revised in Nov release</div></div>' +
+        '<div class="ed-summary-strip">' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Combined PBCI</div><div class="ed-summary-val">' + fmtNum(k.combined_index, 2) + '</div><div class="ed-summary-note">' + esc(k.latest_month) + " (2023 = 100)</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Year-on-Year Change</div><div class="ed-summary-val">' + fmtPct(k.combined_yoy, 2) + '</div><div class="ed-summary-note">MoM: ' + fmtPct(k.combined_mom, 2) + "</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Fastest-Rising Sub-Group</div><div class="ed-summary-val">' + fmtPct(k.highest_yoy_pct, 1) + '</div><div class="ed-summary-note">' + esc(k.highest_yoy_subgroup) + "</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Sub-Groups Tracked</div><div class="ed-summary-val">' + k.subgroups_count + '</div><div class="ed-summary-note">220 values revised in Nov release</div></div>' +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "pbci-headline",
           title: "Headline PBCI & major cost groups",
@@ -1186,9 +1190,9 @@
           sourceUrl: d.meta.source_url,
           updated: "31 Dec 2026",
           controlsHtml:
-            '<div class="sgh-pill-group" data-pbci-metric>' +
-            '  <button type="button" class="sgh-pill active" data-val="index">Index (2023=100)</button>' +
-            '  <button type="button" class="sgh-pill" data-val="yoy">YoY (%)</button>' +
+            '<div class="ed-seg-group" data-pbci-metric>' +
+            '  <button type="button" class="ed-seg-btn active" data-val="index">Index (2023=100)</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="yoy">YoY (%)</button>' +
             "</div>",
         }) +
         this.cardHtml({
@@ -1199,7 +1203,7 @@
           source: "Ghana Statistical Service (PBCI Nov 2026)",
           sourceUrl: d.meta.source_url,
           updated: "31 Dec 2026",
-          controlsHtml: '<select id="pbci-sg-select" class="sgh-select">' + sgOpts + "</select>",
+          controlsHtml: '<select id="pbci-sg-select" class="ed-select">' + sgOpts + "</select>",
         }) +
         "</div>" +
         '<div class="sgh-grid-1">' +
@@ -1214,10 +1218,10 @@
           tall: true,
         }) +
         "</div>" +
-        '<article class="sgh-card" id="pbci-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Complete 23 PBCI sub-groups (November 2026)</h3><p class="sgh-card-sub">Weights, index levels, YoY/MoM inflation and percentage-point contributions</p></div></div>' +
+        '<article class="ed-figure" id="pbci-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">Complete 23 PBCI sub-groups (November 2026)</h3><p class="ed-figure-sub">Weights, index levels, YoY/MoM inflation and percentage-point contributions</p></div></div>' +
         '  <div id="pbci-table-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: Ghana Statistical Service (PBCI Nov 2026) · 2023 = 100</div><div>Updated: 31 Dec 2026</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: Ghana Statistical Service (PBCI Nov 2026) · 2023 = 100</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>";
 
       const drawHeadline = (metric) => {
@@ -1256,7 +1260,7 @@
           yAxis: { type: "value", name: "2023=100", splitLine: { lineStyle: { color: COLORS.grid } } },
           series: [
             { name: "Combined PBCI", type: "line", data: d.headline["Combined PBCI"].index, showSymbol: false, lineStyle: { width: 2, color: COLORS.slate, type: "dashed" } },
-            { name: sg, type: "line", data: d.subgroups_index_series[sg], showSymbol: false, lineStyle: { width: 2.8, color: COLORS.blue }, areaStyle: { color: "rgba(15, 84, 153, 0.08)" } },
+            { name: sg, type: "line", data: d.subgroups_index_series[sg], showSymbol: false, lineStyle: { width: 2.8, color: COLORS.blue } },
           ],
         });
       };
@@ -1309,21 +1313,21 @@
       const d = await this.fetchJson("healthcare_costs.json");
       const k = d.kpis;
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Healthcare &amp; institutional tariffs</div>' +
-        '  <h2 class="sgh-section-title">NHIS healthcare costs (medicines &amp; historical services)</h2>' +
-        '  <p class="sgh-section-desc">Reimbursement tariffs paid by Ghana&#8217;s National Health Insurance Scheme for 551 medicines (March 2025) and 2,758 historical 2022 G-DRG service tariffs.</p>' +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Healthcare &amp; institutional tariffs</div>' +
+        '  <h2 class="ed-section-title">NHIS healthcare costs (medicines &amp; historical services)</h2>' +
+        '  <p class="ed-section-desc">Reimbursement tariffs paid by Ghana&#8217;s National Health Insurance Scheme for 551 medicines (March 2025) and 2,758 historical 2022 G-DRG service tariffs.</p>' +
         "</div></div>" +
-        '<div class="sgh-callout">' +
+        '<div class="ed-note">' +
         "  <div><strong>Important caveats:</strong> (1) For <strong>21 medicines</strong>, the NHIA website and official PDF disagree by GHS 0.01. (2) Service tariffs shown here are <strong>historical October 2022</strong> G-DRG schedules; NHIA revised service tariffs in August 2026 but has not published the updated detailed booklet on its downloads page.</div>" +
         "</div>" +
-        '<div class="sgh-mini-kpis">' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">NHIS Medicines</div><div class="sgh-mini-kpi-val">' + k.medicines_count + '</div><div class="sgh-mini-kpi-note">Effective March 2025</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Median Medicine Tariff</div><div class="sgh-mini-kpi-val">' + fmtGhs(k.medicines_median_ghs, 2) + '</div><div class="sgh-mini-kpi-note">Max: ' + fmtGhs(k.medicines_max_ghs, 2) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Website vs PDF Diffs</div><div class="sgh-mini-kpi-val" style="color:#E3120B;">' + k.website_pdf_discrepancies + '</div><div class="sgh-mini-kpi-note">Medicines off by GHS 0.01</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Historical 2022 Services</div><div class="sgh-mini-kpi-val">' + fmtNum(k.historical_services_count) + '</div><div class="sgh-mini-kpi-note">' + k.service_categories_count + " clinical categories (2022)</div></div>" +
+        '<div class="ed-summary-strip">' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">NHIS Medicines</div><div class="ed-summary-val">' + k.medicines_count + '</div><div class="ed-summary-note">Effective March 2025</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Median Medicine Tariff</div><div class="ed-summary-val">' + fmtGhs(k.medicines_median_ghs, 2) + '</div><div class="ed-summary-note">Max: ' + fmtGhs(k.medicines_max_ghs, 2) + "</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Website vs PDF Diffs</div><div class="ed-summary-val" style="color:#E3120B;">' + k.website_pdf_discrepancies + '</div><div class="ed-summary-note">Medicines off by GHS 0.01</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Historical 2022 Services</div><div class="ed-summary-val">' + fmtNum(k.historical_services_count) + '</div><div class="ed-summary-note">' + k.service_categories_count + " clinical categories (2022)</div></div>" +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "health-med-dist",
           title: "NHIS medicines tariff distribution (March 2025)",
@@ -1355,15 +1359,15 @@
           tall: true,
         }) +
         "</div>" +
-        '<article class="sgh-card" id="health-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Curated NHIS tariff explorer</h3><p class="sgh-card-sub">Switch between Top 25 Highest-Tariff Medicines, the 21 Website-vs-PDF Discrepancies, and Historical 2022 Ultrasound/Scan Tariffs</p></div>' +
-        '  <div class="sgh-controls"><div class="sgh-pill-group" data-health-tbl>' +
-        '    <button type="button" class="sgh-pill active" data-val="top">Top 25 Medicines</button>' +
-        '    <button type="button" class="sgh-pill" data-val="diff">21 Web vs PDF Diffs</button>' +
-        '    <button type="button" class="sgh-pill" data-val="us">2022 Ultrasound/Scans</button>' +
+        '<article class="ed-figure" id="health-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">Curated NHIS tariff explorer</h3><p class="ed-figure-sub">Switch between Top 25 Highest-Tariff Medicines, the 21 Website-vs-PDF Discrepancies, and Historical 2022 Ultrasound/Scan Tariffs</p></div>' +
+        '  <div class="ed-controls"><div class="ed-seg-group" data-health-tbl>' +
+        '    <button type="button" class="ed-seg-btn active" data-val="top">Top 25 Medicines</button>' +
+        '    <button type="button" class="ed-seg-btn" data-val="diff">21 Web vs PDF Diffs</button>' +
+        '    <button type="button" class="ed-seg-btn" data-val="us">2022 Ultrasound/Scans</button>' +
         "  </div></div></div>" +
         '  <div id="health-table-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: NHIA · Curated views only (full 551-medicine &amp; 2,758-service workbooks gated behind upcoming sign-up)</div><div>Updated: 1 Jan 2027</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: NHIA · Curated views only (full 551-medicine &amp; 2,758-service workbooks gated behind upcoming sign-up)</div><div>Updated: 1 Jan 2027</div></div>' +
         "</article>";
 
       this.mountChart("chart-health-med-dist", {
@@ -1425,7 +1429,7 @@
               { key: "unit", label: "Unit" },
               { key: "web_ghs", label: "Website (GHS)", num: true, render: (v) => fmtGhs(v, 2) },
               { key: "pdf_ghs", label: "PDF (GHS)", num: true, render: (v) => fmtGhs(v, 2) },
-              { key: "diff_ghs", label: "Diff (GHS)", num: true, render: (v) => '<span class="sgh-badge sgh-badge-red">' + (v > 0 ? "+" : "") + fmtNum(v, 2) + "</span>" },
+              { key: "diff_ghs", label: "Diff (GHS)", num: true, render: (v) => '<span class="ed-delta-neg">' + (v > 0 ? "+" : "") + fmtNum(v, 2) + "</span>" },
             ],
             d.discrepancies,
             { defaultSort: "web_ghs", defaultDir: "desc", searchPlaceholder: "Search 21 discrepancies…" }
@@ -1460,21 +1464,21 @@
       const d = await this.fetchJson("housing.json");
       const k = d.kpis;
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Property &amp; rental market</div>' +
-        '  <h2 class="sgh-section-title">Ghana housing &amp; rental asking prices (Sep–Nov 2026)</h2>' +
-        '  <p class="sgh-section-desc">Median asking rents, sale prices and Accra gross rental yields compiled from Ghana Property Centre under CC BY 4.0.</p>' +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Property &amp; rental market</div>' +
+        '  <h2 class="ed-section-title">Ghana housing &amp; rental asking prices (Sep–Nov 2026)</h2>' +
+        '  <p class="ed-section-desc">Median asking rents, sale prices and Accra gross rental yields compiled from Ghana Property Centre under CC BY 4.0.</p>' +
         "</div></div>" +
-        '<div class="sgh-callout">' +
+        '<div class="ed-note">' +
         '  <div><strong>Coverage &amp; CC BY 4.0 attribution:</strong> Asking prices only &#8212; not completed transactions. <strong>99%</strong> of rental listings are in Accra, and in Nov 2026 <strong>69.4%</strong> of rental and <strong>75.3%</strong> of sale listings were priced in USD (converted by Ghana Property Centre). Source: <a href="' + esc(d.meta.source_url) + '" target="_blank" rel="noopener noreferrer" style="color:#0F5499;">Ghana Property Centre</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color:#0F5499;">CC BY 4.0</a>). StatsGH combined public tables and converted displayed K/M figures to numeric GHS.</div>' +
         "</div>" +
-        '<div class="sgh-mini-kpis">' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Median Asking Rent</div><div class="sgh-mini-kpi-val">' + fmtGhs(k.median_rent_nov26_ghs, 0) + '</div><div class="sgh-mini-kpi-note">Per month · Nov 2026 (99% Accra)</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Median Asking Sale</div><div class="sgh-mini-kpi-val">GHS ' + fmtNum(k.median_sale_nov26_ghs / 1e6, 2) + 'M</div><div class="sgh-mini-kpi-note">Flats &amp; houses · Nov 2026</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">USD-Priced Listings</div><div class="sgh-mini-kpi-val">' + fmtPct(k.usd_rent_share_pct, 1) + ' / ' + fmtPct(k.usd_sale_share_pct, 1) + '</div><div class="sgh-mini-kpi-note">Rent / Sale share priced in USD</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Short-Let Median</div><div class="sgh-mini-kpi-val">' + fmtGhs(k.median_shortlet_nov26_ghs, 0) + '</div><div class="sgh-mini-kpi-note">Per night · Nov 2026</div></div>' +
+        '<div class="ed-summary-strip">' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Median Asking Rent</div><div class="ed-summary-val">' + fmtGhs(k.median_rent_nov26_ghs, 0) + '</div><div class="ed-summary-note">Per month · Nov 2026 (99% Accra)</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Median Asking Sale</div><div class="ed-summary-val">GHS ' + fmtNum(k.median_sale_nov26_ghs / 1e6, 2) + 'M</div><div class="ed-summary-note">Flats &amp; houses · Nov 2026</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">USD-Priced Listings</div><div class="ed-summary-val">' + fmtPct(k.usd_rent_share_pct, 1) + ' / ' + fmtPct(k.usd_sale_share_pct, 1) + '</div><div class="ed-summary-note">Rent / Sale share priced in USD</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Short-Let Median</div><div class="ed-summary-val">' + fmtGhs(k.median_shortlet_nov26_ghs, 0) + '</div><div class="ed-summary-note">Per night · Nov 2026</div></div>' +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "housing-bedrooms",
           title: "Asking prices by bedroom count (flats vs houses)",
@@ -1485,9 +1489,9 @@
           licence: "CC BY 4.0",
           updated: "1 Jan 2027",
           controlsHtml:
-            '<div class="sgh-pill-group" data-house-bed>' +
-            '  <button type="button" class="sgh-pill active" data-val="Rent">Monthly Rent</button>' +
-            '  <button type="button" class="sgh-pill" data-val="Sale">Sale Price</button>' +
+            '<div class="ed-seg-group" data-house-bed>' +
+            '  <button type="button" class="ed-seg-btn active" data-val="Rent">Monthly Rent</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="Sale">Sale Price</button>' +
             "</div>",
         }) +
         this.cardHtml({
@@ -1501,7 +1505,7 @@
           updated: "1 Jan 2027",
         }) +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "housing-areas",
           title: "Asking prices by district & locality (Nov 2026)",
@@ -1512,9 +1516,9 @@
           licence: "CC BY 4.0",
           updated: "1 Jan 2027",
           controlsHtml:
-            '<div class="sgh-pill-group" data-house-area>' +
-            '  <button type="button" class="sgh-pill active" data-val="Rent">Rent</button>' +
-            '  <button type="button" class="sgh-pill" data-val="Sale">Sale</button>' +
+            '<div class="ed-seg-group" data-house-area>' +
+            '  <button type="button" class="ed-seg-btn active" data-val="Rent">Rent</button>' +
+            '  <button type="button" class="ed-seg-btn" data-val="Sale">Sale</button>' +
             "</div>",
         }) +
         this.cardHtml({
@@ -1528,10 +1532,10 @@
           updated: "1 Jan 2027",
         }) +
         "</div>" +
-        '<article class="sgh-card" id="housing-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Published district &amp; locality asking prices (Nov 2026)</h3><p class="sgh-card-sub">Medians with lower &amp; upper quartiles (GHS) and listing counts · Do not sum overlapping geographies</p></div></div>' +
+        '<article class="ed-figure" id="housing-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">Published district &amp; locality asking prices (Nov 2026)</h3><p class="ed-figure-sub">Medians with lower &amp; upper quartiles (GHS) and listing counts · Do not sum overlapping geographies</p></div></div>' +
         '  <div id="housing-table-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: Ghana Property Centre (CC BY 4.0)</div><div>Updated: 1 Jan 2027</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: Ghana Property Centre (CC BY 4.0)</div><div>Updated: 1 Jan 2027</div></div>' +
         "</article>";
 
       const drawBedrooms = (mkt) => {
@@ -1642,21 +1646,21 @@
       const d = await this.fetchJson("companies.json");
       const k = d.kpis;
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Corporate intelligence</div>' +
-        '  <h2 class="sgh-section-title">Listed company financials (unaudited Sep 2026)</h2>' +
-        '  <p class="sgh-section-desc">128 verified figures extracted from the unaudited September 2026 interim financial statements of 11 Ghana Stock Exchange issuers.</p>' +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Corporate intelligence</div>' +
+        '  <h2 class="ed-section-title">Listed company financials (unaudited Sep 2026)</h2>' +
+        '  <p class="ed-section-desc">128 verified figures extracted from the unaudited September 2026 interim financial statements of 11 Ghana Stock Exchange issuers.</p>' +
         "</div></div>" +
-        '<div class="sgh-callout sgh-callout-red">' +
+        '<div class="ed-note ed-note-red">' +
         "  <div><strong>Comparability &amp; filing flags:</strong> All 11 statements are unaudited. Income measures differ across sectors (revenue vs net interest income) and <strong>must not be summed</strong>. Internal contradictions inside issuer PDFs are flagged for <strong>Guinness Ghana</strong> (GHS 69M PBT gap between income and cash flow statements; 15m vs 12m period) and <strong>HORDS PLC</strong> (two different 2026 equity totals).</div>" +
         "</div>" +
-        '<div class="sgh-mini-kpis">' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Listed Companies</div><div class="sgh-mini-kpi-val">' + k.companies_count + '</div><div class="sgh-mini-kpi-note">' + k.observations_count + " verified observations</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Profitable (Sep 2026)</div><div class="sgh-mini-kpi-val">' + k.profitable_count + " / " + k.companies_count + '</div><div class="sgh-mini-kpi-note">Positive profit after tax</div></div>' +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Largest PAT</div><div class="sgh-mini-kpi-val">GHS ' + fmtNum(k.largest_pat_m, 1) + 'M</div><div class="sgh-mini-kpi-note">' + esc(k.largest_pat_company) + "</div></div>" +
-        '  <div class="sgh-mini-kpi"><div class="sgh-mini-kpi-label">Filings with QA Notes</div><div class="sgh-mini-kpi-val" style="color:#E3120B;">' + k.flagged_count + '</div><div class="sgh-mini-kpi-note">HORDS, GGBL, MTNGH, DIGICUT</div></div>' +
+        '<div class="ed-summary-strip">' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Listed Companies</div><div class="ed-summary-val">' + k.companies_count + '</div><div class="ed-summary-note">' + k.observations_count + " verified observations</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Profitable (Sep 2026)</div><div class="ed-summary-val">' + k.profitable_count + " / " + k.companies_count + '</div><div class="ed-summary-note">Positive profit after tax</div></div>' +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Largest PAT</div><div class="ed-summary-val">GHS ' + fmtNum(k.largest_pat_m, 1) + 'M</div><div class="ed-summary-note">' + esc(k.largest_pat_company) + "</div></div>" +
+        '  <div class="ed-summary-item"><div class="ed-summary-label">Filings with QA Notes</div><div class="ed-summary-val" style="color:#E3120B;">' + k.flagged_count + '</div><div class="ed-summary-note">HORDS, GGBL, MTNGH, DIGICUT</div></div>' +
         "</div>" +
-        '<div class="sgh-grid-2">' +
+        '<div class="ed-chart-grid">' +
         this.cardHtml({
           id: "comp-pat",
           title: "Profit after tax (unaudited Sep 2026 vs comparative)",
@@ -1676,10 +1680,10 @@
           updated: "1 Jan 2027",
         }) +
         "</div>" +
-        '<article class="sgh-card" id="comp-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">All 11 covered GSE issuers — unaudited September 2026 summary</h3><p class="sgh-card-sub">All monetary values normalised to GHS millions · QA flags highlight internal filing discrepancies</p></div></div>' +
+        '<article class="ed-figure" id="comp-table">' +
+        '  <div class="ed-figure-head"><div><h3 class="ed-figure-title">All 11 covered GSE issuers — unaudited September 2026 summary</h3><p class="ed-figure-sub">All monetary values normalised to GHS millions · QA flags highlight internal filing discrepancies</p></div></div>' +
         '  <div id="comp-table-mount"></div>' +
-        '  <div class="sgh-card-foot"><div>Source: Unaudited company interim filings (period ended 30 Sep 2026) · No source values altered</div><div>Updated: 1 Jan 2027</div></div>' +
+        '  <div class="ed-figure-foot"><div>Source: Unaudited company interim filings (period ended 30 Sep 2026) · No source values altered</div><div>Updated: 1 Jan 2027</div></div>' +
         "</article>";
 
       const cPat = d.companies.slice().reverse();
@@ -1711,7 +1715,7 @@
       this.renderSortableTable(
         "comp-table-mount",
         [
-          { key: "ticker", label: "Ticker", render: (v, r) => "<strong>" + esc(v) + "</strong>" + (r.has_flag ? ' <span class="sgh-badge sgh-badge-red">Flag</span>' : "") },
+          { key: "ticker", label: "Ticker", render: (v, r) => "<strong>" + esc(v) + "</strong>" + (r.has_flag ? ' <span class="ed-flag-note">Flag</span>' : "") },
           { key: "company", label: "Company" },
           { key: "sector", label: "Sector" },
           { key: "income_measure", label: "Income Measure" },
@@ -1731,20 +1735,20 @@
     // =========================================================================
     async renderMethods(main) {
       main.innerHTML =
-        '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Transparency &amp; documentation</div>' +
-        '  <h2 class="sgh-section-title">Methods, sources, licences &amp; caveats</h2>' +
-        '  <p class="sgh-section-desc">Every figure on StatsGH Intelligence is derived directly from verified source archives with no silent edits. Known anomalies and coverage limits are documented below.</p>' +
+        '<div class="ed-section-head"><div>' +
+        '  <div class="ed-kicker">Transparency &amp; documentation</div>' +
+        '  <h2 class="ed-section-title">Methods, sources, licences &amp; caveats</h2>' +
+        '  <p class="ed-section-desc">Every figure on StatsGH Intelligence is derived directly from verified source archives with no silent edits. Known anomalies and coverage limits are documented below.</p>' +
         "</div></div>" +
-        '<div class="sgh-methods-grid">' +
-        '  <div class="sgh-method-card"><h3>1. Public procurement (GHANEPS)</h3><p>7,058 tenders and 8,959 awards from the Open Contracting Partnership bulk OCDS snapshot (August 2019 – June 2026). GHANEPS is still being rolled out and is not a complete record of Ghanaian public procurement.</p><p><strong>Caveats:</strong> 5,125 awards record positive values below GHS 100 (median all awards GHS 32.53), 175 awards are zero, and 26 awards are at least 3× their tender value (including one six-unit classroom block at GHS 160.3M vs a GHS 969.5K tender). Raw GHS totals are intentionally withheld.</p><div class="sgh-method-meta">Source: Open Contracting Partnership / Ghana PPA · Last verified: 31 Dec 2026</div></div>' +
-        '  <div class="sgh-method-card"><h3>2. Food prices (World Bank &amp; MoFA)</h3><p>World Bank Real Time Food Prices (Version 14 Dec 2026) covers 44 markets, 10 regions and 10 commodities from Jan 2007 to Dec 2026 (10,560 market-month records). MoFA SRID 2025 adds 10,779 observed retail/wholesale records (Apr–Oct 2025) kept strictly separate.</p><p><strong>Caveats:</strong> World Bank series are model-based estimates combining surveys with machine learning; underlying surveys end in May 2026, Dec 2026 is incomplete, and all 480 low-confidence 2026 rows (trust score &lt; 6) are tomatoes. Source &#8220;Market Average&#8221; rows duplicate Accra and are excluded.</p><div class="sgh-method-meta">Licence: World Bank Open Data (DOI: 10.48529/2ZH0-JF55) · Last verified: 31 Dec 2026</div></div>' +
-        '  <div class="sgh-method-card"><h3>3. Building costs (GSS PBCI)</h3><p>Official Ghana Statistical Service Prime Building Cost Index (2023 = 100), January 2023 to November 2026 across 23 labour, materials and plant/equipment sub-groups.</p><p><strong>Caveats:</strong> Uses the latest November 2026 release. Between its September and November 2026 releases, GSS revised 220 sub-group values in 2026 without altering the headline combined index.</p><div class="sgh-method-meta">Source: Ghana Statistical Service · Last verified: 31 Dec 2026</div></div>' +
-        '  <div class="sgh-method-card"><h3>4. Healthcare costs (NHIS)</h3><p>551 NHIS medicines from the March 2025 reimbursement price list, plus 2,758 historical October 2022 G-DRG service tariffs across facility types and clinical categories.</p><p><strong>Caveats:</strong> 21 medicines differ by GHS 0.01 between the NHIA website and official PDF. Service tariffs were revised in August 2026, but the updated detailed schedule is not yet on NHIA&#8217;s downloads page; all service tariffs shown are clearly labelled historical 2022.</p><div class="sgh-method-meta">Source: National Health Insurance Authority (NHIA) · Last verified: 1 Jan 2027</div></div>' +
-        '  <div class="sgh-method-card"><h3>5. Housing &amp; rentals (Ghana Property Centre)</h3><p>152 published asking-price medians and 14 Accra gross rental yields for September–November 2026 under the publisher&#8217;s current methodology.</p><p><strong>Caveats:</strong> Asking prices only, not completed transactions. 99% of rental listings are in Accra; in Nov 2026, 69.4% of rental and 75.3% of sale listings were priced in USD and converted by Ghana Property Centre. Studios, single rooms and land are excluded.</p><div class="sgh-method-meta">Licence: CC BY 4.0 (Ghana Property Centre) · StatsGH combined tables &amp; converted K/M values to numeric GHS.</div></div>' +
-        '  <div class="sgh-method-card"><h3>6. Company financials (GSE issuers)</h3><p>128 verified figures from unaudited September 2026 interim financial statements of 11 GSE-listed companies, normalised to GHS.</p><p><strong>Caveats:</strong> All figures are unaudited. Sector income measures differ (revenue vs net interest income) and must not be summed. Filing contradictions are preserved and flagged for HORDS PLC (equity) and Guinness Ghana Breweries (GHS 69M PBT gap; 15m vs 12m period).</p><div class="sgh-method-meta">Source: GSE &amp; Issuer Websites · Last verified: 1 Jan 2027</div></div>' +
-        '  <div class="sgh-method-card"><h3>7. Markets, money &amp; macroeconomy</h3><p>Monthly and daily aggregates exported read-only from the StatsGH Supabase database covering GSS/IMF CPI and GDP, Bank of Ghana policy rate, Treasury bills and daily interbank FX, GSE indices and equities, and global export commodities.</p><p><strong>Caveats:</strong> IMF annual debt and fiscal series include projections beyond 2025 (coloured lighter in charts). All currency values use GHS (never the cedi symbol).</p><div class="sgh-method-meta">Source: BoG, GSS, GSE, IMF, World Bank · Last verified: 1 Jan 2027</div></div>' +
-        '  <div class="sgh-method-card"><h3>8. Data access policy</h3><p>StatsGH Intelligence publishes interactive visualisations and headline figures freely for public accountability and journalism. Full underlying CSV and Excel datasets remain gated behind upcoming email registration.</p><p><button type="button" class="sgh-cta-btn" data-open-gate>Get the full data: sign up (coming soon)</button></p><div class="sgh-method-meta">StatsGH · British English · Europe/London (GMT)</div></div>' +
+        '<div class="ed-methods-grid">' +
+        '  <div class="ed-method-item"><h3>1. Public procurement (GHANEPS)</h3><p>7,058 tenders and 8,959 awards from the Open Contracting Partnership bulk OCDS snapshot (August 2019 – June 2026). GHANEPS is still being rolled out and is not a complete record of Ghanaian public procurement.</p><p><strong>Caveats:</strong> 5,125 awards record positive values below GHS 100 (median all awards GHS 32.53), 175 awards are zero, and 26 awards are at least 3× their tender value (including one six-unit classroom block at GHS 160.3M vs a GHS 969.5K tender). Raw GHS totals are intentionally withheld.</p><div class="ed-method-meta">Source: Open Contracting Partnership / Ghana PPA · Last verified: 31 Dec 2026</div></div>' +
+        '  <div class="ed-method-item"><h3>2. Food prices (World Bank &amp; MoFA)</h3><p>World Bank Real Time Food Prices (Version 14 Dec 2026) covers 44 markets, 10 regions and 10 commodities from Jan 2007 to Dec 2026 (10,560 market-month records). MoFA SRID 2025 adds 10,779 observed retail/wholesale records (Apr–Oct 2025) kept strictly separate.</p><p><strong>Caveats:</strong> World Bank series are model-based estimates combining surveys with machine learning; underlying surveys end in May 2026, Dec 2026 is incomplete, and all 480 low-confidence 2026 rows (trust score &lt; 6) are tomatoes. Source &#8220;Market Average&#8221; rows duplicate Accra and are excluded.</p><div class="ed-method-meta">Licence: World Bank Open Data (DOI: 10.48529/2ZH0-JF55) · Last verified: 31 Dec 2026</div></div>' +
+        '  <div class="ed-method-item"><h3>3. Building costs (GSS PBCI)</h3><p>Official Ghana Statistical Service Prime Building Cost Index (2023 = 100), January 2023 to November 2026 across 23 labour, materials and plant/equipment sub-groups.</p><p><strong>Caveats:</strong> Uses the latest November 2026 release. Between its September and November 2026 releases, GSS revised 220 sub-group values in 2026 without altering the headline combined index.</p><div class="ed-method-meta">Source: Ghana Statistical Service · Last verified: 31 Dec 2026</div></div>' +
+        '  <div class="ed-method-item"><h3>4. Healthcare costs (NHIS)</h3><p>551 NHIS medicines from the March 2025 reimbursement price list, plus 2,758 historical October 2022 G-DRG service tariffs across facility types and clinical categories.</p><p><strong>Caveats:</strong> 21 medicines differ by GHS 0.01 between the NHIA website and official PDF. Service tariffs were revised in August 2026, but the updated detailed schedule is not yet on NHIA&#8217;s downloads page; all service tariffs shown are clearly labelled historical 2022.</p><div class="ed-method-meta">Source: National Health Insurance Authority (NHIA) · Last verified: 1 Jan 2027</div></div>' +
+        '  <div class="ed-method-item"><h3>5. Housing &amp; rentals (Ghana Property Centre)</h3><p>152 published asking-price medians and 14 Accra gross rental yields for September–November 2026 under the publisher&#8217;s current methodology.</p><p><strong>Caveats:</strong> Asking prices only, not completed transactions. 99% of rental listings are in Accra; in Nov 2026, 69.4% of rental and 75.3% of sale listings were priced in USD and converted by Ghana Property Centre. Studios, single rooms and land are excluded.</p><div class="ed-method-meta">Licence: CC BY 4.0 (Ghana Property Centre) · StatsGH combined tables &amp; converted K/M values to numeric GHS.</div></div>' +
+        '  <div class="ed-method-item"><h3>6. Company financials (GSE issuers)</h3><p>128 verified figures from unaudited September 2026 interim financial statements of 11 GSE-listed companies, normalised to GHS.</p><p><strong>Caveats:</strong> All figures are unaudited. Sector income measures differ (revenue vs net interest income) and must not be summed. Filing contradictions are preserved and flagged for HORDS PLC (equity) and Guinness Ghana Breweries (GHS 69M PBT gap; 15m vs 12m period).</p><div class="ed-method-meta">Source: GSE &amp; Issuer Websites · Last verified: 1 Jan 2027</div></div>' +
+        '  <div class="ed-method-item"><h3>7. Markets, money &amp; macroeconomy</h3><p>Monthly and daily aggregates exported read-only from the StatsGH Supabase database covering GSS/IMF CPI and GDP, Bank of Ghana policy rate, Treasury bills and daily interbank FX, GSE indices and equities, and global export commodities.</p><p><strong>Caveats:</strong> IMF annual debt and fiscal series include projections beyond 2025 (coloured lighter in charts). All currency values use GHS (never the cedi symbol).</p><div class="ed-method-meta">Source: BoG, GSS, GSE, IMF, World Bank · Last verified: 1 Jan 2027</div></div>' +
+        '  <div class="ed-method-item"><h3>8. Data access policy</h3><p>StatsGH Intelligence publishes interactive visualisations and headline figures freely for public accountability and journalism. Full underlying CSV and Excel datasets remain gated behind upcoming email registration.</p><p><button type="button" class="ed-btn-quiet" data-open-gate>Get the full data: sign up (coming soon)</button></p><div class="ed-method-meta">StatsGH · British English · Europe/London (GMT)</div></div>' +
         "</div>";
     }
   }
@@ -1755,7 +1759,7 @@
     root._sghBooted = true;
     const app = new StatsGHDashboard(root);
     app.init().catch((e) => {
-      root.innerHTML = '<div style="padding:40px;color:#B91C1C;font-family:system-ui;">Dashboard failed to initialise: ' + esc(e.message) + "</div>";
+      root.innerHTML = '<div class="ed-container"><div class="ed-inline-error" role="alert"><p>StatsGH Intelligence could not load its dataset index (' + esc(e.message) + ').</p></div></div>';
     });
   }
 
