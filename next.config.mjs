@@ -188,6 +188,35 @@ const nextConfig = {
       // Unknown legacy category → latest-news index (final fallback; a homepage redirect reads as a soft 404)
       { source: "/category", destination: "/news", permanent: true },
       { source: "/category/:path*", destination: "/news", permanent: true },
+
+      // 1 Jan 2027: dead URLs seen as "Article not found" in GA4, or unpublished
+      // duplicates, where one live story is the clear equivalent. No republishing.
+      { source: "/politics-and-policy/mahama-calls-north-south-development-gap-a-security-threat-at-bolgatanga-airport-event", destination: "/regulation-and-policy/mahama-calls-north-south-development-gap-a-security-threat-at-bolgatanga-airport-event-2026-12", statusCode: 301 },
+      { source: "/politics-and-policy/184-mps-must-back-the-dual-citizenship-bill-but-the-last-roll-call-counted-108", destination: "/regulation-and-policy/184-mps-must-back-the-dual-citizenship-bill-but-the-last-roll-call-counted-108-2026-12", statusCode: 301 },
+      { source: "/banking-and-finance/ghana-banks-sell-dollars-at-gh12-30-to-gh12-50", destination: "/banking-and-finance/ghana-banks-sell-dollars-at-ghc12-30-to-ghc12-50-my8sjkm4", statusCode: 301 },
+      { source: "/infrastructure-and-transport/ghana-passenger-arrivals-rise-23-percent-first-seven-months-2026-mvcn82h5", destination: "/infrastructure-and-transport/ghana-airport-passenger-arrivals-jump-23-percent-first-seven-months-2026-mv895dnp", statusCode: 301 },
+      { source: "/business/ghana-stock-exchange-to-get-2-more-bank-listings-in-2027-worth-ghs-1-65-billion", destination: "/banking-and-finance/ghana-stock-exchange-to-get-2-more-bank-listings-in-2027-mxzdwev4", statusCode: 301 },
+      { source: "/economy/ghana-cedi-loses-12-4-against-dollar-in-2026-electricity-up-3-8", destination: "/macroeconomy/ghana-cedi-loses-12-4-against-dollar-in-2026-my437n1y", statusCode: 301 },
+      { source: "/business/gexim-to-replicate-northshore-apparel-model-in-three-regions-in-2027-with-10000-jobs", destination: "/trade-and-industry/gexim-to-replicate-northshore-apparel-model-mxzg0yfe", statusCode: 301 },
+      { source: "/technology/ghana-aims-to-create-digital-solutions-with-10-billion-new-economy-agenda", destination: "/technology-and-digital-economy/ghana-aims-to-create-digital-solutions-my78t0ht", statusCode: 301 },
+      { source: "/business/ghana-stock-exchange-gains-momentum-with-fidelity-bank-listing-1-65-billion-cedis-share-offer", destination: "/banking-and-finance/fidelity-bank-ghana-stock-exchange-listing-mxzswfk7", statusCode: 301 },
+      { source: "/posts/ghana-launches-ghs15-98-billion-bond-buyback", destination: "/public-finance/ghana-bond-buyback-my2hd2cb", statusCode: 301 },
+      { source: "/health/ghana-gets-8-mri-machines-and-10-ct-scanners-for-14-hospitals-from-february", destination: "/public-finance/ghana-gets-new-medical-equipment-my8z03n0", statusCode: 301 },
+      { source: "/markets/gse-index-gains-0-32-as-ecobank-transnational-rises-39-in-5-sessions", destination: "/markets/gse-index-gains-032percent-my97jpsx", statusCode: 301 },
+      { source: "/markets/ghana-cedi-rises-1-5-as-goldbod-increases-forex-supply", destination: "/markets/ghana-cedi-rises-1-5-percent-myavjrkm", statusCode: 301 },
+      { source: "/markets-and-data/ghana-stock-exchange-gains-56-5-percent-in-november-2026-with-ghs-257-6-billion-market-capitalisation", destination: "/markets/gse-up-565-in-november-2026-my7hdmly", statusCode: 301 },
+      // Unpublished duplicates / same-event drafts, redirected to the surviving story.
+      { source: "/trade-and-industry/ghana-bauxite-company-secures-250m-expansion-deal-with-ecobank-mvz01aiv", destination: "/macroeconomy/gbc-and-ecobank-sign-250m-deal-to-boost-local-bauxite-processing-mvtjxl07", statusCode: 301 },
+      { source: "/labour-and-jobs/ghana-heat-stress-job-losses-mvxst79l", destination: "/labour-and-jobs/ghana-heat-stress-jobs-loss-mvwp5qjm", statusCode: 301 },
+      { source: "/energy-and-utilities/ghana-cuts-power-exports-mxfx0nr6", destination: "/energy-and-utilities/ghana-cut-scheduled-peak-hour-power-exports-89-percent-to-40-mw-against-a-331-mw-shortfall-2026-12", statusCode: 301 },
+      { source: "/agriculture-and-commodities/ghana-poultry-farmers-dispute-government-claim-on-local-chicken-prices-mvynw4vl", destination: "/agriculture-and-commodities/ghana-chicken-prices-processing-gaps-mvxbb28k", statusCode: 301 },
+      { source: "/technology-and-digital-economy/mtn-ghana-mobile-money-transactions-mvw2aqfv", destination: "/technology-and-digital-economy/mtn-ghana-mobile-money-transaction-value-grows-44-4-mvtjwzdg", statusCode: 301 },
+      // Old nested /business/<section>/<slug> paths and a citation glued onto a live story URL.
+      { source: "/business/banking-and-finance/ghana-welcomes-256-banking-professionals-amid-ai-and-cybersecurity-shifts", destination: "/banking-and-finance/ghana-banking-professionals-ai-cybersecurity-my0zraqs", statusCode: 301 },
+      { source: "/indicators/inflation", destination: "/indicators/inflation-rate", statusCode: 301 },
+      // Old /author/<slug> paths. /authors/<slug> then keeps the public profiles and 301s the rest.
+      { source: "/author/:slug", destination: "/authors/:slug", statusCode: 301 },
+      { source: "/author", destination: "/authors", statusCode: 301 },
     ];
   },
 };

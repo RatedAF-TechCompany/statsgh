@@ -184,6 +184,7 @@ const EDGE_REDIRECTS: Record<string, string> = {
   "/trackers": "/indicators",
   "/apple-touch-icon.png": "/favicon.png",
   "/apple-touch-icon-precomposed.png": "/favicon.png",
+  "/markets-data/ghana-fixed-income-trading-hits-gh¢1-28-billion": "/markets/ghana-fixed-income-trading-mxweqj6f",
 };
 
 // WordPress/PHP/secret-file probes and empty user agents get a cheap 403 before any SSR.
@@ -243,8 +244,15 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
     }
     if (url.pathname === "/__forms/submit") return request.method === "POST" ? submitForm(request, env) : new Response("not found", { status: 404 });
     if (url.pathname === "/__internal/mail") return request.method === "POST" ? internalMail(request, env) : new Response("not found", { status: 404 });
-    const alias = EDGE_REDIRECTS[url.pathname.replace(/\/+$/, "") || "/"];
+    let pathKey = url.pathname.replace(/\/+$/, "") || "/";
+    try { pathKey = decodeURIComponent(pathKey); } catch {}
+    const alias = EDGE_REDIRECTS[pathKey];
     if (alias && (request.method === "GET" || request.method === "HEAD")) return permanent(`https://${CANONICAL_HOST}${alias}`);
+
+    // A citation glued onto a live story URL. next.config cannot express the spaces.
+    if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/world/zimbabwe-keeps-1-january-lithium-concentrate-export-ban-and-forms-a-committee-on-delays-2026-12") && url.pathname !== "/world/zimbabwe-keeps-1-january-lithium-concentrate-export-ban-and-forms-a-committee-on-delays-2026-12") {
+      return permanent("https://www.statsgh.com/world/zimbabwe-keeps-1-january-lithium-concentrate-export-ban-and-forms-a-committee-on-delays-2026-12");
+    }
     if (url.pathname === "/api/revalidate" || url.pathname === "/api/revalidate-live") return revalidateAndPurge(request, url, env, ctx as any);
     if (url.pathname === "/api/gse-heatmap" && (request.method === "GET" || request.method === "HEAD")) return gseHeatmapCached(request, url, env, ctx as any);
     if (!isCacheable(request, url)) return origin(request, url, env, ctx);
@@ -335,7 +343,7 @@ function isCacheable(request: Request, url: URL): boolean {
 }
 
 // Bump CACHE_GEN to drop every edge HTML copy at once (zone purge isn't available to the deploy token).
-const CACHE_GEN = "16"; // 29 Dec 2026: byline cutover to Zebrilla Najib and Hawa Kokonu
+const CACHE_GEN = "17"; // 1 Jan 2027: broken-link redirects and bot exclusion from GA
 function cacheKey(url: URL): Request {
   const k = new URL(url.toString());
   k.searchParams.set("__gen", CACHE_GEN);
