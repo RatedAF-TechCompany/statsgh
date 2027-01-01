@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import IntelligenceDashboard from "@/views/IntelligenceDashboard";
 
-const title = "StatsGH Intelligence — Ghana Interactive Data Dashboard";
+const title = "StatsGH Intelligence — Ghana interactive data dashboard";
 const description =
   "Explore Ghana's economic, GHANEPS procurement, 44-market food price, GSS building cost, NHIS healthcare, housing and GSE company datasets in one interactive Statista-grade terminal.";
 

@@ -11,6 +11,7 @@ export const SITE_SECTIONS = [
   { label: "Inflation", slug: "trackers-cpi", href: "/trackers/cpi" },
   { label: "Indicators", slug: "indicators", href: "/indicators" },
   { label: "Dashboards", slug: "dashboards", href: "/dashboards" },
+  { label: "Intelligence", slug: "intelligence", href: "/intelligence" },
   { label: "Calendar", slug: "calendar", href: "/calendar" },
   { label: "Data Explorer", slug: "explorer", href: "/explorer" },
   { label: "Data Vault", slug: "data-vault", href: "/data-vault" },

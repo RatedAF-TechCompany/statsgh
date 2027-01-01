@@ -423,7 +423,7 @@
         footer +
         '<div id="sgh-gate-modal" class="sgh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sgh-modal-title">' +
         '  <div class="sgh-modal">' +
-        '    <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Full Dataset Access</div>' +
+        '    <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Full dataset access</div>' +
         '    <h3 id="sgh-modal-title">Get the full data: sign up (coming soon)</h3>' +
         "    <p>Headline figures and interactive charts on StatsGH Intelligence are free to explore and download as PNGs. Full underlying CSV and Excel workbooks &#8212; including the 8,959 GHANEPS awards, 44-market World Bank food estimates, 551 NHIS medicines and GSE company filings &#8212; will be available to registered readers via email sign-up shortly.</p>" +
         '    <p style="font-size:12px;color:#6B7280;">Email registration is currently being deployed on statsgh.com. Check back soon or follow @StatsGH for launch alerts.</p>' +
@@ -523,8 +523,8 @@
 
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Macroeconomy &amp; Financial Markets</div>' +
-        '  <h2 class="sgh-section-title">Markets, Money &amp; Macroeconomy</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Macroeconomy &amp; financial markets</div>' +
+        '  <h2 class="sgh-section-title">Markets, money &amp; macroeconomy</h2>' +
         '  <p class="sgh-section-desc">Inflation, Bank of Ghana interest rates, interbank exchange rates, Ghana Stock Exchange indices and key export commodities.</p>' +
         "</div></div>" +
         '<div class="sgh-mini-kpis">' +
@@ -537,7 +537,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "markets-cpi",
-          title: "Ghana Headline Inflation (CPI)",
+          title: "Ghana headline inflation (CPI)",
           subtitle: "Monthly year-on-year percentage change, 2015–Nov 2026",
           insight: "Consumer inflation has cooled dramatically from its late-2022 peak above 50% down to " + fmtPct(k.latest_cpi_pct, 1) + " in " + k.latest_cpi_month + ".",
           source: "Ghana Statistical Service & IMF",
@@ -552,7 +552,7 @@
         }) +
         this.cardHtml({
           id: "markets-rates",
-          title: "Bank of Ghana Policy Rate vs Treasury Bill Yields",
+          title: "Bank of Ghana policy rate vs Treasury bill yields",
           subtitle: "Monthly 91-day, 182-day & 364-day T-bill interest rates (%) and MPC policy rate, 2020–Dec 2026",
           insight: "Treasury bill yields fell sharply alongside disinflation, with the 91-day rate ending December 2026 at " + fmtPct(k.tbill_91_pct, 2) + " against a " + fmtPct(k.policy_rate_pct, 1) + " policy rate.",
           source: "Bank of Ghana",
@@ -563,7 +563,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "markets-fx",
-          title: "Cedi Daily Interbank Exchange Rate",
+          title: "Cedi daily interbank exchange rate",
           subtitle: "Bank of Ghana daily mid-rate (GHS per foreign unit), Oct–Dec 2026",
           insight: "The cedi closed 2026 at GHS " + fmtNum(k.latest_usd_ghs, 2) + " per US dollar, GHS " + fmtNum(k.latest_gbp_ghs, 2) + " per pound sterling and GHS " + fmtNum(k.latest_eur_ghs, 2) + " per euro.",
           source: "Bank of Ghana Daily Interbank FX",
@@ -578,7 +578,7 @@
         }) +
         this.cardHtml({
           id: "markets-gse",
-          title: "Ghana Stock Exchange Indices",
+          title: "Ghana Stock Exchange indices",
           subtitle: "Month-end GSE Composite Index (GSE-CI) & Financial Stock Index (GSE-FSI), Jul 2023–Dec 2026",
           insight: "The GSE Composite Index has surged past 13,600 points, lifting total equity market capitalisation to GHS " + fmtNum(k.gse_mcap_m, 0) + " million.",
           source: "Ghana Stock Exchange",
@@ -589,7 +589,7 @@
         '<div class="sgh-grid-1">' +
         this.cardHtml({
           id: "markets-gdp-debt",
-          title: "Real GDP Growth & Public Debt Trajectory",
+          title: "Real GDP growth & public debt trajectory",
           subtitle: "Switch between quarterly GSS real GDP growth (%) and annual IMF public debt (% of GDP, includes projections)",
           insight: "Quarterly real GDP growth reached " + fmtPct(k.latest_gdp_q_pct, 1) + " in the latest GSS quarter (" + k.latest_gdp_q_period + "), while IMF debt projections track post-restructuring consolidation.",
           source: "Ghana Statistical Service & IMF World Economic Outlook",
@@ -604,7 +604,7 @@
         "</div>" +
         '<div class="sgh-mini-kpis">' + commStrip + "</div>" +
         '<article class="sgh-card" id="markets-gse-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Ghana Stock Exchange — Latest Equities Snapshot</h3><p class="sgh-card-sub">39 listed equities as of ' + esc(k.gse_date) + " · Click any column header to sort</p></div></div>" +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Ghana Stock Exchange — latest equities snapshot</h3><p class="sgh-card-sub">39 listed equities as of ' + esc(k.gse_date) + " · Click any column header to sort</p></div></div>" +
         '  <div id="gse-stocks-table-mount"></div>' +
         '  <div class="sgh-card-foot"><div>Source: Ghana Stock Exchange via StatsGH database · Prices in GHS</div><div>Updated: 1 Jan 2027</div></div>' +
         "</article>";
@@ -800,8 +800,8 @@
       const k = d.kpis;
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Public Procurement Intelligence</div>' +
-        '  <h2 class="sgh-section-title">Ghana Public Procurement (GHANEPS, 2019–2026)</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Public procurement intelligence</div>' +
+        '  <h2 class="sgh-section-title">Ghana public procurement (GHANEPS, 2019–2026)</h2>' +
         '  <p class="sgh-section-desc">Analysis of ' + fmtNum(k.tenders) + " tenders and " + fmtNum(k.awards) + " contract awards published through the Open Contracting Data Standard snapshot (Aug 2019 – Jun 2026).</p>" +
         "</div></div>" +
         '<div class="sgh-callout sgh-callout-red">' +
@@ -817,7 +817,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "proc-value-dist",
-          title: "Recorded Award Value Distribution",
+          title: "Recorded award value distribution",
           subtitle: "Count of GHANEPS award records by value band (GHS)",
           insight: "More than half of all published award records (" + fmtNum(k.awards_under_100) + ", highlighted in red) sit below GHS 100, distorting any naive sum of contract values.",
           source: "Open Contracting Partnership / Ghana PPA (GHANEPS)",
@@ -826,7 +826,7 @@
         }) +
         this.cardHtml({
           id: "proc-yearly",
-          title: "Tenders and Awards by Year",
+          title: "Tenders and awards by year",
           subtitle: "Annual volume of published contracting processes, 2019–Jun 2026",
           insight: "Published GHANEPS activity accelerated sharply after 2023 as more public agencies onboarded; 2026 covers January to June only.",
           source: "Open Contracting Partnership / Ghana PPA (GHANEPS)",
@@ -837,7 +837,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "proc-methods",
-          title: "Procurement Method Mix",
+          title: "Procurement method mix",
           subtitle: "Top procurement methods across 7,058 published tenders",
           insight: "Requests for quotation and restricted methods account for a large share of GHANEPS tenders alongside national competitive tendering.",
           source: "Open Contracting Partnership / Ghana PPA (GHANEPS)",
@@ -846,7 +846,7 @@
         }) +
         this.cardHtml({
           id: "proc-bidders",
-          title: "Competition: Bidders per Tender",
+          title: "Competition: bidders per tender",
           subtitle: "Distribution of recorded tenderer counts across 7,058 tenders",
           insight: "One in seven tenders with a recorded bidder count (" + fmtPct(k.single_bidder_pct, 1) + ") attracted only a single bidder.",
           source: "Open Contracting Partnership / Ghana PPA (GHANEPS)",
@@ -856,12 +856,12 @@
         "</div>" +
         '<div class="sgh-grid-2">' +
         '<article class="sgh-card" id="proc-buyers-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Top 30 Procuring Entities by Award Count</h3><p class="sgh-card-sub">Ranked by award records (not GHS total) · Nsawam Govt Hospital accounts for over half of awards</p></div></div>' +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Top 30 procuring entities by award count</h3><p class="sgh-card-sub">Ranked by award records (not GHS total) · Nsawam Govt Hospital accounts for over half of awards</p></div></div>' +
         '  <div id="proc-buyers-mount"></div>' +
         '  <div class="sgh-card-foot"><div>Source: OCP / GHANEPS · Exact published entity names</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>" +
         '<article class="sgh-card" id="proc-suppliers-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Top 30 Suppliers by Award Count</h3><p class="sgh-card-sub">Ranked by award records (raw GHS totals withheld due to unit-price anomalies)</p></div></div>' +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Top 30 suppliers by award count</h3><p class="sgh-card-sub">Ranked by award records (raw GHS totals withheld due to unit-price anomalies)</p></div></div>' +
         '  <div id="proc-suppliers-mount"></div>' +
         '  <div class="sgh-card-foot"><div>Source: OCP / GHANEPS · Exact published supplier names</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>" +
@@ -974,8 +974,8 @@
 
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Food &amp; Market Price Intelligence</div>' +
-        '  <h2 class="sgh-section-title">Ghana Food Prices (44 Markets, 2007–2026)</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Food &amp; market price intelligence</div>' +
+        '  <h2 class="sgh-section-title">Ghana food prices (44 markets, 2007–2026)</h2>' +
         '  <p class="sgh-section-desc">Long-run World Bank model-based market estimates (2007–Dec 2026) paired separately with observed MoFA SRID retail and wholesale prices (Apr–Oct 2025).</p>' +
         "</div>" +
         '<div class="sgh-controls"><label style="font-size:12px;font-weight:600;color:#4A4A4A;">Commodity:</label><select id="food-comm-select" class="sgh-select">' + commOpts + "</select></div>" +
@@ -992,7 +992,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "food-longrun",
-          title: "20-Year Price Trajectory (2007–2026)",
+          title: "20-year price trajectory (2007–2026)",
           subtitle: "Annual unweighted mean across 44 Ghanaian markets (nominal GHS, model-based estimates)",
           insight: "Nominal staple food prices multiplied sharply between 2021 and 2025 before moderating across several crops in 2026.",
           source: "World Bank Real Time Food Prices (GHA_2021_RTFP_v02_M)",
@@ -1002,7 +1002,7 @@
         }) +
         this.cardHtml({
           id: "food-2026-monthly",
-          title: "2026 Monthly Price Estimates (Survey vs Post-Survey)",
+          title: "2026 monthly price estimates (survey vs post-survey)",
           subtitle: "Jan–Dec 2026 unweighted 44-market mean (GHS) · Dashed line marks last survey point (May 2026)",
           insight: "Estimates from June to December 2026 extrapolate beyond the last market survey observation in May 2026.",
           source: "World Bank Real Time Food Prices (Version 14 Dec 2026)",
@@ -1013,7 +1013,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "food-regional",
-          title: "Regional Price Gap (November 2026)",
+          title: "Regional price gap (November 2026)",
           subtitle: "Unweighted regional average estimate across 10 regions (GHS)",
           insight: "Urban southern regions — led by Greater Accra — consistently carry steep price premiums over northern producing zones.",
           source: "World Bank Real Time Food Prices (excl. Market Average)",
@@ -1022,7 +1022,7 @@
         }) +
         this.cardHtml({
           id: "food-mofa",
-          title: "MoFA Observed 2025: Retail vs Wholesale",
+          title: "MoFA observed 2025: retail vs wholesale",
           subtitle: "Observed monthly average prices (Apr–Oct 2025, GHS, units as published in source CSV)",
           insight: "Direct MoFA market surveys show the persistent retail-over-wholesale margin across Ghana's main staple crops.",
           source: "Ministry of Food & Agriculture (MoFA SRID 2025)",
@@ -1031,7 +1031,7 @@
         }) +
         "</div>" +
         '<article class="sgh-card" id="food-markets-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">44-Market Price Explorer (November 2026 Estimates)</h3><p class="sgh-card-sub">Model-based closing estimates in GHS for staple commodities across all 44 markets · Filter by region or search</p></div></div>' +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">44-market price explorer (November 2026 estimates)</h3><p class="sgh-card-sub">Model-based closing estimates in GHS for staple commodities across all 44 markets · Filter by region or search</p></div></div>' +
         '  <div id="food-markets-mount"></div>' +
         '  <div class="sgh-card-foot"><div>Source: World Bank RTFP (Nov 2026, post-May 2026 survey cutoff) · Tomatoes carry low confidence (trust score &lt; 6)</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>";
@@ -1163,8 +1163,8 @@
 
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Construction &amp; Infrastructure Costs</div>' +
-        '  <h2 class="sgh-section-title">Prime Building Cost Index (GSS PBCI, 2023–2026)</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Construction &amp; infrastructure costs</div>' +
+        '  <h2 class="sgh-section-title">Prime building cost index (GSS PBCI, 2023–2026)</h2>' +
         '  <p class="sgh-section-desc">Official Ghana Statistical Service index tracking 23 categories of building materials, labour and plant/equipment (2023 = 100).</p>' +
         "</div></div>" +
         '<div class="sgh-callout sgh-callout-blue">' +
@@ -1179,7 +1179,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "pbci-headline",
-          title: "Headline PBCI & Major Cost Groups",
+          title: "Headline PBCI & major cost groups",
           subtitle: "Combined index vs Materials, Labour and Plant/Equipment, Jan 2023–Nov 2026",
           insight: "Building costs are 38.5% above their 2023 average, though annual building-cost inflation moderated to " + fmtPct(k.combined_yoy, 2) + " by November 2026.",
           source: "Ghana Statistical Service (PBCI Nov 2026)",
@@ -1193,7 +1193,7 @@
         }) +
         this.cardHtml({
           id: "pbci-compare",
-          title: "Sub-Group Trajectory vs Combined PBCI",
+          title: "Sub-group trajectory vs combined PBCI",
           subtitle: "Compare any of the 23 building-cost categories against the national benchmark (2023 = 100)",
           insight: "Individual materials and labour categories diverge sharply from the headline index — critical for contractor bid escalation.",
           source: "Ghana Statistical Service (PBCI Nov 2026)",
@@ -1205,7 +1205,7 @@
         '<div class="sgh-grid-1">' +
         this.cardHtml({
           id: "pbci-subgroups-bar",
-          title: "All 23 Building-Cost Sub-Groups Ranked by Year-on-Year Inflation",
+          title: "All 23 building-cost sub-groups ranked by year-on-year inflation",
           subtitle: "November 2026 year-on-year percentage change (%)",
           insight: "A wide spread separates rising labour and finishes categories from materials whose prices eased year-on-year.",
           source: "Ghana Statistical Service (PBCI Nov 2026)",
@@ -1215,7 +1215,7 @@
         }) +
         "</div>" +
         '<article class="sgh-card" id="pbci-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Complete 23 PBCI Sub-Groups (November 2026)</h3><p class="sgh-card-sub">Weights, index levels, YoY/MoM inflation and percentage-point contributions</p></div></div>' +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Complete 23 PBCI sub-groups (November 2026)</h3><p class="sgh-card-sub">Weights, index levels, YoY/MoM inflation and percentage-point contributions</p></div></div>' +
         '  <div id="pbci-table-mount"></div>' +
         '  <div class="sgh-card-foot"><div>Source: Ghana Statistical Service (PBCI Nov 2026) · 2023 = 100</div><div>Updated: 31 Dec 2026</div></div>' +
         "</article>";
@@ -1310,8 +1310,8 @@
       const k = d.kpis;
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Healthcare &amp; Institutional Tariffs</div>' +
-        '  <h2 class="sgh-section-title">NHIS Healthcare Costs (Medicines &amp; Historical Services)</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Healthcare &amp; institutional tariffs</div>' +
+        '  <h2 class="sgh-section-title">NHIS healthcare costs (medicines &amp; historical services)</h2>' +
         '  <p class="sgh-section-desc">Reimbursement tariffs paid by Ghana&#8217;s National Health Insurance Scheme for 551 medicines (March 2025) and 2,758 historical 2022 G-DRG service tariffs.</p>' +
         "</div></div>" +
         '<div class="sgh-callout">' +
@@ -1326,7 +1326,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "health-med-dist",
-          title: "NHIS Medicines Tariff Distribution (March 2025)",
+          title: "NHIS medicines tariff distribution (March 2025)",
           subtitle: "Number of medicines by reimbursement price band (GHS)",
           insight: "Most NHIS-covered medicines are reimbursed at low unit tariffs, with a median of " + fmtGhs(k.medicines_median_ghs, 2) + " across all 551 items.",
           source: "National Health Insurance Authority (NHIA)",
@@ -1335,7 +1335,7 @@
         }) +
         this.cardHtml({
           id: "health-med-level",
-          title: "Medicines by Prescribing Level",
+          title: "Medicines by prescribing level",
           subtitle: "Item count and median tariff (GHS) by lowest facility prescribing level",
           insight: "Specialist and secondary/tertiary hospital medicines (Levels D and SD) carry markedly higher median tariffs than community-level drugs.",
           source: "National Health Insurance Authority (NHIA)",
@@ -1346,7 +1346,7 @@
         '<div class="sgh-grid-1">' +
         this.cardHtml({
           id: "health-serv-cat",
-          title: "Historical 2022 G-DRG Service Tariffs by Clinical Category",
+          title: "Historical 2022 G-DRG service tariffs by clinical category",
           subtitle: "Median reimbursement tariff (GHS) across 2,758 historical October 2022 service records — superseded in Aug 2026",
           insight: "Surgical and specialist inpatient categories carried the highest historical G-DRG medians; updated 2026 detailed schedules are pending publication by NHIA.",
           source: "National Health Insurance Authority (Historical 2022 G-DRG Booklets)",
@@ -1356,7 +1356,7 @@
         }) +
         "</div>" +
         '<article class="sgh-card" id="health-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Curated NHIS Tariff Explorer</h3><p class="sgh-card-sub">Switch between Top 25 Highest-Tariff Medicines, the 21 Website-vs-PDF Discrepancies, and Historical 2022 Ultrasound/Scan Tariffs</p></div>' +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Curated NHIS tariff explorer</h3><p class="sgh-card-sub">Switch between Top 25 Highest-Tariff Medicines, the 21 Website-vs-PDF Discrepancies, and Historical 2022 Ultrasound/Scan Tariffs</p></div>' +
         '  <div class="sgh-controls"><div class="sgh-pill-group" data-health-tbl>' +
         '    <button type="button" class="sgh-pill active" data-val="top">Top 25 Medicines</button>' +
         '    <button type="button" class="sgh-pill" data-val="diff">21 Web vs PDF Diffs</button>' +
@@ -1461,8 +1461,8 @@
       const k = d.kpis;
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Property &amp; Rental Market</div>' +
-        '  <h2 class="sgh-section-title">Ghana Housing &amp; Rental Asking Prices (Sep–Nov 2026)</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Property &amp; rental market</div>' +
+        '  <h2 class="sgh-section-title">Ghana housing &amp; rental asking prices (Sep–Nov 2026)</h2>' +
         '  <p class="sgh-section-desc">Median asking rents, sale prices and Accra gross rental yields compiled from Ghana Property Centre under CC BY 4.0.</p>' +
         "</div></div>" +
         '<div class="sgh-callout">' +
@@ -1477,7 +1477,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "housing-bedrooms",
-          title: "Asking Prices by Bedroom Count (Flats vs Houses)",
+          title: "Asking prices by bedroom count (flats vs houses)",
           subtitle: "November 2026 national medians (GHS) across 1–5 bedrooms",
           insight: "Asking rents rise steeply from 1-bedroom flats (GHS 10,074/month) to 4- and 5-bedroom houses, reflecting Accra's dollarised formal market.",
           source: "Ghana Property Centre",
@@ -1492,7 +1492,7 @@
         }) +
         this.cardHtml({
           id: "housing-yields",
-          title: "Accra Gross Rental Yields (%)",
+          title: "Accra gross rental yields (%)",
           subtitle: "Annualised gross asking rent divided by asking sale price (before fees, tax & vacancies), Nov 2026",
           insight: "Smaller flats in Accra generally post higher gross rental yields than larger houses, though net yields are lower after maintenance and vacancies.",
           source: "Ghana Property Centre",
@@ -1504,7 +1504,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "housing-areas",
-          title: "Asking Prices by District & Locality (Nov 2026)",
+          title: "Asking prices by district & locality (Nov 2026)",
           subtitle: "Median asking price (GHS) across published Accra & regional areas",
           insight: "Prime Accra districts command multiples of peripheral and Ashanti asking prices.",
           source: "Ghana Property Centre",
@@ -1519,7 +1519,7 @@
         }) +
         this.cardHtml({
           id: "housing-trend",
-          title: "Three-Month Asking Rent Trend (Sep–Nov 2026)",
+          title: "Three-month asking rent trend (Sep–Nov 2026)",
           subtitle: "Ghana, Accra and Ashanti median monthly asking rent (GHS, current methodology)",
           insight: "National asking rents track Accra almost identically because Accra makes up 99% of published rental listings.",
           source: "Ghana Property Centre",
@@ -1529,7 +1529,7 @@
         }) +
         "</div>" +
         '<article class="sgh-card" id="housing-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Published District &amp; Locality Asking Prices (Nov 2026)</h3><p class="sgh-card-sub">Medians with lower &amp; upper quartiles (GHS) and listing counts · Do not sum overlapping geographies</p></div></div>' +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">Published district &amp; locality asking prices (Nov 2026)</h3><p class="sgh-card-sub">Medians with lower &amp; upper quartiles (GHS) and listing counts · Do not sum overlapping geographies</p></div></div>' +
         '  <div id="housing-table-mount"></div>' +
         '  <div class="sgh-card-foot"><div>Source: Ghana Property Centre (CC BY 4.0)</div><div>Updated: 1 Jan 2027</div></div>' +
         "</article>";
@@ -1643,8 +1643,8 @@
       const k = d.kpis;
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Corporate Intelligence</div>' +
-        '  <h2 class="sgh-section-title">Listed Company Financials (Unaudited Sep 2026)</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Corporate intelligence</div>' +
+        '  <h2 class="sgh-section-title">Listed company financials (unaudited Sep 2026)</h2>' +
         '  <p class="sgh-section-desc">128 verified figures extracted from the unaudited September 2026 interim financial statements of 11 Ghana Stock Exchange issuers.</p>' +
         "</div></div>" +
         '<div class="sgh-callout sgh-callout-red">' +
@@ -1659,7 +1659,7 @@
         '<div class="sgh-grid-2">' +
         this.cardHtml({
           id: "comp-pat",
-          title: "Profit After Tax (Unaudited Sep 2026 vs Comparative)",
+          title: "Profit after tax (unaudited Sep 2026 vs comparative)",
           subtitle: "GHS millions · Note Guinness Ghana current period is 15 months vs 12 months comparative",
           insight: "MTN Ghana and Ecobank Ghana dominate earnings among the 11 covered issuers, with broad profit expansion across banks and energy.",
           source: "GSE & Issuer Unaudited Interim Filings (Sep 2026)",
@@ -1668,7 +1668,7 @@
         }) +
         this.cardHtml({
           id: "comp-assets",
-          title: "Total Assets vs Total Equity (Sep 2026)",
+          title: "Total assets vs total equity (Sep 2026)",
           subtitle: "Balance-sheet scale in GHS millions (log-friendly comparison across banks and non-banks)",
           insight: "Banking issuers (Ecobank, Societe Generale, Republic Bank) carry substantially larger asset bases relative to equity than industrial firms.",
           source: "GSE & Issuer Unaudited Interim Filings (Sep 2026)",
@@ -1677,7 +1677,7 @@
         }) +
         "</div>" +
         '<article class="sgh-card" id="comp-table">' +
-        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">All 11 Covered GSE Issuers — Unaudited September 2026 Summary</h3><p class="sgh-card-sub">All monetary values normalised to GHS millions · QA flags highlight internal filing discrepancies</p></div></div>' +
+        '  <div class="sgh-card-head"><div><h3 class="sgh-card-title">All 11 covered GSE issuers — unaudited September 2026 summary</h3><p class="sgh-card-sub">All monetary values normalised to GHS millions · QA flags highlight internal filing discrepancies</p></div></div>' +
         '  <div id="comp-table-mount"></div>' +
         '  <div class="sgh-card-foot"><div>Source: Unaudited company interim filings (period ended 30 Sep 2026) · No source values altered</div><div>Updated: 1 Jan 2027</div></div>' +
         "</article>";
@@ -1732,19 +1732,19 @@
     async renderMethods(main) {
       main.innerHTML =
         '<div class="sgh-section-head"><div>' +
-        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Transparency &amp; Documentation</div>' +
-        '  <h2 class="sgh-section-title">Methods, Sources, Licences &amp; Caveats</h2>' +
+        '  <div class="sgh-rubric"><span class="sgh-rubric-bar"></span>Transparency &amp; documentation</div>' +
+        '  <h2 class="sgh-section-title">Methods, sources, licences &amp; caveats</h2>' +
         '  <p class="sgh-section-desc">Every figure on StatsGH Intelligence is derived directly from verified source archives with no silent edits. Known anomalies and coverage limits are documented below.</p>' +
         "</div></div>" +
         '<div class="sgh-methods-grid">' +
-        '  <div class="sgh-method-card"><h3>1. Public Procurement (GHANEPS)</h3><p>7,058 tenders and 8,959 awards from the Open Contracting Partnership bulk OCDS snapshot (August 2019 – June 2026). GHANEPS is still being rolled out and is not a complete record of Ghanaian public procurement.</p><p><strong>Caveats:</strong> 5,125 awards record positive values below GHS 100 (median all awards GHS 32.53), 175 awards are zero, and 26 awards are at least 3× their tender value (including one six-unit classroom block at GHS 160.3M vs a GHS 969.5K tender). Raw GHS totals are intentionally withheld.</p><div class="sgh-method-meta">Source: Open Contracting Partnership / Ghana PPA · Last verified: 31 Dec 2026</div></div>' +
-        '  <div class="sgh-method-card"><h3>2. Food Prices (World Bank &amp; MoFA)</h3><p>World Bank Real Time Food Prices (Version 14 Dec 2026) covers 44 markets, 10 regions and 10 commodities from Jan 2007 to Dec 2026 (10,560 market-month records). MoFA SRID 2025 adds 10,779 observed retail/wholesale records (Apr–Oct 2025) kept strictly separate.</p><p><strong>Caveats:</strong> World Bank series are model-based estimates combining surveys with machine learning; underlying surveys end in May 2026, Dec 2026 is incomplete, and all 480 low-confidence 2026 rows (trust score &lt; 6) are tomatoes. Source &#8220;Market Average&#8221; rows duplicate Accra and are excluded.</p><div class="sgh-method-meta">Licence: World Bank Open Data (DOI: 10.48529/2ZH0-JF55) · Last verified: 31 Dec 2026</div></div>' +
-        '  <div class="sgh-method-card"><h3>3. Building Costs (GSS PBCI)</h3><p>Official Ghana Statistical Service Prime Building Cost Index (2023 = 100), January 2023 to November 2026 across 23 labour, materials and plant/equipment sub-groups.</p><p><strong>Caveats:</strong> Uses the latest November 2026 release. Between its September and November 2026 releases, GSS revised 220 sub-group values in 2026 without altering the headline combined index.</p><div class="sgh-method-meta">Source: Ghana Statistical Service · Last verified: 31 Dec 2026</div></div>' +
-        '  <div class="sgh-method-card"><h3>4. Healthcare Costs (NHIS)</h3><p>551 NHIS medicines from the March 2025 reimbursement price list, plus 2,758 historical October 2022 G-DRG service tariffs across facility types and clinical categories.</p><p><strong>Caveats:</strong> 21 medicines differ by GHS 0.01 between the NHIA website and official PDF. Service tariffs were revised in August 2026, but the updated detailed schedule is not yet on NHIA&#8217;s downloads page; all service tariffs shown are clearly labelled historical 2022.</p><div class="sgh-method-meta">Source: National Health Insurance Authority (NHIA) · Last verified: 1 Jan 2027</div></div>' +
-        '  <div class="sgh-method-card"><h3>5. Housing &amp; Rentals (Ghana Property Centre)</h3><p>152 published asking-price medians and 14 Accra gross rental yields for September–November 2026 under the publisher&#8217;s current methodology.</p><p><strong>Caveats:</strong> Asking prices only, not completed transactions. 99% of rental listings are in Accra; in Nov 2026, 69.4% of rental and 75.3% of sale listings were priced in USD and converted by Ghana Property Centre. Studios, single rooms and land are excluded.</p><div class="sgh-method-meta">Licence: CC BY 4.0 (Ghana Property Centre) · StatsGH combined tables &amp; converted K/M values to numeric GHS.</div></div>' +
-        '  <div class="sgh-method-card"><h3>6. Company Financials (GSE Issuers)</h3><p>128 verified figures from unaudited September 2026 interim financial statements of 11 GSE-listed companies, normalised to GHS.</p><p><strong>Caveats:</strong> All figures are unaudited. Sector income measures differ (revenue vs net interest income) and must not be summed. Filing contradictions are preserved and flagged for HORDS PLC (equity) and Guinness Ghana Breweries (GHS 69M PBT gap; 15m vs 12m period).</p><div class="sgh-method-meta">Source: GSE &amp; Issuer Websites · Last verified: 1 Jan 2027</div></div>' +
-        '  <div class="sgh-method-card"><h3>7. Markets, Money &amp; Macroeconomy</h3><p>Monthly and daily aggregates exported read-only from the StatsGH Supabase database covering GSS/IMF CPI and GDP, Bank of Ghana policy rate, Treasury bills and daily interbank FX, GSE indices and equities, and global export commodities.</p><p><strong>Caveats:</strong> IMF annual debt and fiscal series include projections beyond 2025 (coloured lighter in charts). All currency values use GHS (never the cedi symbol).</p><div class="sgh-method-meta">Source: BoG, GSS, GSE, IMF, World Bank · Last verified: 1 Jan 2027</div></div>' +
-        '  <div class="sgh-method-card"><h3>8. Data Access Policy</h3><p>StatsGH Intelligence publishes interactive visualisations and headline figures freely for public accountability and journalism. Full underlying CSV and Excel datasets remain gated behind upcoming email registration.</p><p><button type="button" class="sgh-cta-btn" data-open-gate>Get the full data: sign up (coming soon)</button></p><div class="sgh-method-meta">StatsGH Research Desk · British English · Europe/London (GMT)</div></div>' +
+        '  <div class="sgh-method-card"><h3>1. Public procurement (GHANEPS)</h3><p>7,058 tenders and 8,959 awards from the Open Contracting Partnership bulk OCDS snapshot (August 2019 – June 2026). GHANEPS is still being rolled out and is not a complete record of Ghanaian public procurement.</p><p><strong>Caveats:</strong> 5,125 awards record positive values below GHS 100 (median all awards GHS 32.53), 175 awards are zero, and 26 awards are at least 3× their tender value (including one six-unit classroom block at GHS 160.3M vs a GHS 969.5K tender). Raw GHS totals are intentionally withheld.</p><div class="sgh-method-meta">Source: Open Contracting Partnership / Ghana PPA · Last verified: 31 Dec 2026</div></div>' +
+        '  <div class="sgh-method-card"><h3>2. Food prices (World Bank &amp; MoFA)</h3><p>World Bank Real Time Food Prices (Version 14 Dec 2026) covers 44 markets, 10 regions and 10 commodities from Jan 2007 to Dec 2026 (10,560 market-month records). MoFA SRID 2025 adds 10,779 observed retail/wholesale records (Apr–Oct 2025) kept strictly separate.</p><p><strong>Caveats:</strong> World Bank series are model-based estimates combining surveys with machine learning; underlying surveys end in May 2026, Dec 2026 is incomplete, and all 480 low-confidence 2026 rows (trust score &lt; 6) are tomatoes. Source &#8220;Market Average&#8221; rows duplicate Accra and are excluded.</p><div class="sgh-method-meta">Licence: World Bank Open Data (DOI: 10.48529/2ZH0-JF55) · Last verified: 31 Dec 2026</div></div>' +
+        '  <div class="sgh-method-card"><h3>3. Building costs (GSS PBCI)</h3><p>Official Ghana Statistical Service Prime Building Cost Index (2023 = 100), January 2023 to November 2026 across 23 labour, materials and plant/equipment sub-groups.</p><p><strong>Caveats:</strong> Uses the latest November 2026 release. Between its September and November 2026 releases, GSS revised 220 sub-group values in 2026 without altering the headline combined index.</p><div class="sgh-method-meta">Source: Ghana Statistical Service · Last verified: 31 Dec 2026</div></div>' +
+        '  <div class="sgh-method-card"><h3>4. Healthcare costs (NHIS)</h3><p>551 NHIS medicines from the March 2025 reimbursement price list, plus 2,758 historical October 2022 G-DRG service tariffs across facility types and clinical categories.</p><p><strong>Caveats:</strong> 21 medicines differ by GHS 0.01 between the NHIA website and official PDF. Service tariffs were revised in August 2026, but the updated detailed schedule is not yet on NHIA&#8217;s downloads page; all service tariffs shown are clearly labelled historical 2022.</p><div class="sgh-method-meta">Source: National Health Insurance Authority (NHIA) · Last verified: 1 Jan 2027</div></div>' +
+        '  <div class="sgh-method-card"><h3>5. Housing &amp; rentals (Ghana Property Centre)</h3><p>152 published asking-price medians and 14 Accra gross rental yields for September–November 2026 under the publisher&#8217;s current methodology.</p><p><strong>Caveats:</strong> Asking prices only, not completed transactions. 99% of rental listings are in Accra; in Nov 2026, 69.4% of rental and 75.3% of sale listings were priced in USD and converted by Ghana Property Centre. Studios, single rooms and land are excluded.</p><div class="sgh-method-meta">Licence: CC BY 4.0 (Ghana Property Centre) · StatsGH combined tables &amp; converted K/M values to numeric GHS.</div></div>' +
+        '  <div class="sgh-method-card"><h3>6. Company financials (GSE issuers)</h3><p>128 verified figures from unaudited September 2026 interim financial statements of 11 GSE-listed companies, normalised to GHS.</p><p><strong>Caveats:</strong> All figures are unaudited. Sector income measures differ (revenue vs net interest income) and must not be summed. Filing contradictions are preserved and flagged for HORDS PLC (equity) and Guinness Ghana Breweries (GHS 69M PBT gap; 15m vs 12m period).</p><div class="sgh-method-meta">Source: GSE &amp; Issuer Websites · Last verified: 1 Jan 2027</div></div>' +
+        '  <div class="sgh-method-card"><h3>7. Markets, money &amp; macroeconomy</h3><p>Monthly and daily aggregates exported read-only from the StatsGH Supabase database covering GSS/IMF CPI and GDP, Bank of Ghana policy rate, Treasury bills and daily interbank FX, GSE indices and equities, and global export commodities.</p><p><strong>Caveats:</strong> IMF annual debt and fiscal series include projections beyond 2025 (coloured lighter in charts). All currency values use GHS (never the cedi symbol).</p><div class="sgh-method-meta">Source: BoG, GSS, GSE, IMF, World Bank · Last verified: 1 Jan 2027</div></div>' +
+        '  <div class="sgh-method-card"><h3>8. Data access policy</h3><p>StatsGH Intelligence publishes interactive visualisations and headline figures freely for public accountability and journalism. Full underlying CSV and Excel datasets remain gated behind upcoming email registration.</p><p><button type="button" class="sgh-cta-btn" data-open-gate>Get the full data: sign up (coming soon)</button></p><div class="sgh-method-meta">StatsGH · British English · Europe/London (GMT)</div></div>' +
         "</div>";
     }
   }
